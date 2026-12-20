@@ -379,22 +379,22 @@ $\text{NCL}_3^*$ & +0.887 & +6.648 & +1.163 & 0.000 & 0.000 & +2.464 & -0.254 & 
 \begin{table}[!h]
 \color{blue}
 \centering
-\caption{Number of observations in the training regions used by each model and source node. All observations in each selected region are counted, independently of the training split; each region is counted once.}
+\caption{Number of observations in the training regions used by each model and source node, shown as count (percentage of the node total). Each region is counted once using all its observations, independently of the training split. Mean reports the unweighted averages of counts and node percentages. Examples: BN on CN uses cells $1,5,8,13$: $767+199+498+213=1677$ observations (27.95\% of 6000); $\text{NCL}_1$ on DAM uses cells $0,4,8,12$: $762+189+448+209=1608$ observations (26.80\% of 6000).}
 \label{tab:observaciones_por_modelo_por_nodo}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Model & CN & ESB & DAM & SKN \\
+Model & CN & ESB & DAM & SKN & Mean \\
 \midrule
-PM & 6000 & 6400 & 6000 & 6400 \\
-$\text{E}_4$ & 1555 & 1218 & 1602 & 1460 \\
-BN & 1677 & 1550 & 1601 & 1562 \\
-$\text{NCL}_1$ & 1600 & 2043 & 1608 & 1955 \\
-$\text{NCL}_2$ & 1574 & 1907 & 1641 & 1239 \\
-$\text{NCL}_3$ & 1454 & 2098 & 1635 & 2053 \\
-$\text{NCL}_4$ & 1372 & 352 & 1116 & 1153 \\
-$\text{NCL}_1^*$ & 2780 & 2319 & 2420 & 2975 \\
-$\text{NCL}_2^*$ & 2754 & 2183 & 2453 & 2259 \\
-$\text{NCL}_3^*$ & 2634 & 2374 & 2447 & 3073 \\
+PM & 6000 (100.00\%) & 6400 (100.00\%) & 6000 (100.00\%) & 6400 (100.00\%) & 6200.00 (100.00\%) \\
+$\text{E}_4$ & 1555 (25.92\%) & 1218 (19.03\%) & 1602 (26.70\%) & 1460 (22.81\%) & 1458.75 (23.62\%) \\
+BN & 1677 (27.95\%) & 1550 (24.22\%) & 1601 (26.68\%) & 1562 (24.41\%) & 1597.50 (25.81\%) \\
+$\text{NCL}_1$ & 1600 (26.67\%) & 2043 (31.92\%) & 1608 (26.80\%) & 1955 (30.55\%) & 1801.50 (28.98\%) \\
+$\text{NCL}_2$ & 1574 (26.23\%) & 1907 (29.80\%) & 1641 (27.35\%) & 1239 (19.36\%) & 1590.25 (25.68\%) \\
+$\text{NCL}_3$ & 1454 (24.23\%) & 2098 (32.78\%) & 1635 (27.25\%) & 2053 (32.08\%) & 1810.00 (29.09\%) \\
+$\text{NCL}_4$ & 1372 (22.87\%) & 352 (5.50\%) & 1116 (18.60\%) & 1153 (18.02\%) & 998.25 (16.25\%) \\
+$\text{NCL}_1^*$ & 2780 (46.33\%) & 2319 (36.23\%) & 2420 (40.33\%) & 2975 (46.48\%) & 2623.50 (42.35\%) \\
+$\text{NCL}_2^*$ & 2754 (45.90\%) & 2183 (34.11\%) & 2453 (40.88\%) & 2259 (35.30\%) & 2412.25 (39.05\%) \\
+$\text{NCL}_3^*$ & 2634 (43.90\%) & 2374 (37.09\%) & 2447 (40.78\%) & 3073 (48.02\%) & 2632.00 (42.45\%) \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -5,6 +5,56 @@
     "regions": "observaciones_por_region_por_nodo.tex",
     "selections": "resumen_cross_node_L_origen.tex"
   },
+  "node_totals": {
+    "CN": 6000,
+    "ESB": 6400,
+    "DAM": 6000,
+    "SKN": 6400
+  },
+  "percentage": "100 * observations / full source-node total",
+  "mean": "Unweighted arithmetic means of counts and node percentages, before rounding",
+  "means": {
+    "PM": {
+      "observations": 6200.0,
+      "percent": 100.0
+    },
+    "$\\text{E}_4$": {
+      "observations": 1458.75,
+      "percent": 23.61510416666667
+    },
+    "BN": {
+      "observations": 1597.5,
+      "percent": 25.81458333333333
+    },
+    "$\\text{NCL}_1$": {
+      "observations": 1801.5,
+      "percent": 28.983854166666667
+    },
+    "$\\text{NCL}_2$": {
+      "observations": 1590.25,
+      "percent": 25.684895833333336
+    },
+    "$\\text{NCL}_3$": {
+      "observations": 1810.0,
+      "percent": 29.085677083333334
+    },
+    "$\\text{NCL}_4$": {
+      "observations": 998.25,
+      "percent": 16.245572916666667
+    },
+    "$\\text{NCL}_1^*$": {
+      "observations": 2623.5,
+      "percent": 42.346354166666664
+    },
+    "$\\text{NCL}_2^*$": {
+      "observations": 2412.25,
+      "percent": 39.04739583333333
+    },
+    "$\\text{NCL}_3^*$": {
+      "observations": 2632.0,
+      "percent": 42.448177083333334
+    }
+  },
   "nodes": {
     "CN": {
       "PM": {
@@ -26,7 +76,8 @@
           14,
           15
         ],
-        "observations": 6000
+        "observations": 6000,
+        "percent": 100.0
       },
       "$\\text{E}_4$": {
         "regions": [
@@ -35,7 +86,8 @@
           12,
           14
         ],
-        "observations": 1555
+        "observations": 1555,
+        "percent": 25.916666666666664
       },
       "BN": {
         "regions": [
@@ -44,7 +96,8 @@
           8,
           13
         ],
-        "observations": 1677
+        "observations": 1677,
+        "percent": 27.950000000000003
       },
       "$\\text{NCL}_1$": {
         "regions": [
@@ -53,7 +106,8 @@
           8,
           12
         ],
-        "observations": 1600
+        "observations": 1600,
+        "percent": 26.666666666666668
       },
       "$\\text{NCL}_2$": {
         "regions": [
@@ -62,7 +116,8 @@
           9,
           13
         ],
-        "observations": 1574
+        "observations": 1574,
+        "percent": 26.23333333333333
       },
       "$\\text{NCL}_3$": {
         "regions": [
@@ -71,7 +126,8 @@
           10,
           14
         ],
-        "observations": 1454
+        "observations": 1454,
+        "percent": 24.233333333333334
       },
       "$\\text{NCL}_4$": {
         "regions": [
@@ -80,7 +136,8 @@
           11,
           15
         ],
-        "observations": 1372
+        "observations": 1372,
+        "percent": 22.866666666666667
       },
       "$\\text{NCL}_1^*$": {
         "regions": [
@@ -92,7 +149,8 @@
           11,
           12
         ],
-        "observations": 2780
+        "observations": 2780,
+        "percent": 46.33333333333333
       },
       "$\\text{NCL}_2^*$": {
         "regions": [
@@ -104,7 +162,8 @@
           11,
           13
         ],
-        "observations": 2754
+        "observations": 2754,
+        "percent": 45.9
       },
       "$\\text{NCL}_3^*$": {
         "regions": [
@@ -116,7 +175,8 @@
           11,
           14
         ],
-        "observations": 2634
+        "observations": 2634,
+        "percent": 43.9
       }
     },
     "ESB": {
@@ -139,7 +199,8 @@
           14,
           15
         ],
-        "observations": 6400
+        "observations": 6400,
+        "percent": 100.0
       },
       "$\\text{E}_4$": {
         "regions": [
@@ -148,7 +209,8 @@
           4,
           15
         ],
-        "observations": 1218
+        "observations": 1218,
+        "percent": 19.03125
       },
       "BN": {
         "regions": [
@@ -157,7 +219,8 @@
           10,
           15
         ],
-        "observations": 1550
+        "observations": 1550,
+        "percent": 24.21875
       },
       "$\\text{NCL}_1$": {
         "regions": [
@@ -166,7 +229,8 @@
           8,
           12
         ],
-        "observations": 2043
+        "observations": 2043,
+        "percent": 31.921875
       },
       "$\\text{NCL}_2$": {
         "regions": [
@@ -175,7 +239,8 @@
           9,
           13
         ],
-        "observations": 1907
+        "observations": 1907,
+        "percent": 29.796875
       },
       "$\\text{NCL}_3$": {
         "regions": [
@@ -184,7 +249,8 @@
           10,
           14
         ],
-        "observations": 2098
+        "observations": 2098,
+        "percent": 32.78125
       },
       "$\\text{NCL}_4$": {
         "regions": [
@@ -193,7 +259,8 @@
           11,
           15
         ],
-        "observations": 352
+        "observations": 352,
+        "percent": 5.5
       },
       "$\\text{NCL}_1^*$": {
         "regions": [
@@ -205,7 +272,8 @@
           11,
           12
         ],
-        "observations": 2319
+        "observations": 2319,
+        "percent": 36.234375
       },
       "$\\text{NCL}_2^*$": {
         "regions": [
@@ -217,7 +285,8 @@
           11,
           13
         ],
-        "observations": 2183
+        "observations": 2183,
+        "percent": 34.109375
       },
       "$\\text{NCL}_3^*$": {
         "regions": [
@@ -229,7 +298,8 @@
           11,
           14
         ],
-        "observations": 2374
+        "observations": 2374,
+        "percent": 37.09375
       }
     },
     "DAM": {
@@ -252,7 +322,8 @@
           14,
           15
         ],
-        "observations": 6000
+        "observations": 6000,
+        "percent": 100.0
       },
       "$\\text{E}_4$": {
         "regions": [
@@ -261,7 +332,8 @@
           9,
           13
         ],
-        "observations": 1602
+        "observations": 1602,
+        "percent": 26.700000000000003
       },
       "BN": {
         "regions": [
@@ -270,7 +342,8 @@
           9,
           13
         ],
-        "observations": 1601
+        "observations": 1601,
+        "percent": 26.68333333333333
       },
       "$\\text{NCL}_1$": {
         "regions": [
@@ -279,7 +352,8 @@
           8,
           12
         ],
-        "observations": 1608
+        "observations": 1608,
+        "percent": 26.8
       },
       "$\\text{NCL}_2$": {
         "regions": [
@@ -288,7 +362,8 @@
           9,
           13
         ],
-        "observations": 1641
+        "observations": 1641,
+        "percent": 27.35
       },
       "$\\text{NCL}_3$": {
         "regions": [
@@ -297,7 +372,8 @@
           10,
           14
         ],
-        "observations": 1635
+        "observations": 1635,
+        "percent": 27.250000000000004
       },
       "$\\text{NCL}_4$": {
         "regions": [
@@ -306,7 +382,8 @@
           11,
           15
         ],
-        "observations": 1116
+        "observations": 1116,
+        "percent": 18.6
       },
       "$\\text{NCL}_1^*$": {
         "regions": [
@@ -318,7 +395,8 @@
           11,
           12
         ],
-        "observations": 2420
+        "observations": 2420,
+        "percent": 40.33333333333333
       },
       "$\\text{NCL}_2^*$": {
         "regions": [
@@ -330,7 +408,8 @@
           11,
           13
         ],
-        "observations": 2453
+        "observations": 2453,
+        "percent": 40.88333333333333
       },
       "$\\text{NCL}_3^*$": {
         "regions": [
@@ -342,7 +421,8 @@
           11,
           14
         ],
-        "observations": 2447
+        "observations": 2447,
+        "percent": 40.78333333333333
       }
     },
     "SKN": {
@@ -365,7 +445,8 @@
           14,
           15
         ],
-        "observations": 6400
+        "observations": 6400,
+        "percent": 100.0
       },
       "$\\text{E}_4$": {
         "regions": [
@@ -374,7 +455,8 @@
           9,
           12
         ],
-        "observations": 1460
+        "observations": 1460,
+        "percent": 22.8125
       },
       "BN": {
         "regions": [
@@ -383,7 +465,8 @@
           8,
           12
         ],
-        "observations": 1562
+        "observations": 1562,
+        "percent": 24.40625
       },
       "$\\text{NCL}_1$": {
         "regions": [
@@ -392,7 +475,8 @@
           8,
           12
         ],
-        "observations": 1955
+        "observations": 1955,
+        "percent": 30.546875
       },
       "$\\text{NCL}_2$": {
         "regions": [
@@ -401,7 +485,8 @@
           9,
           13
         ],
-        "observations": 1239
+        "observations": 1239,
+        "percent": 19.359375
       },
       "$\\text{NCL}_3$": {
         "regions": [
@@ -410,7 +495,8 @@
           10,
           14
         ],
-        "observations": 2053
+        "observations": 2053,
+        "percent": 32.078125
       },
       "$\\text{NCL}_4$": {
         "regions": [
@@ -419,7 +505,8 @@
           11,
           15
         ],
-        "observations": 1153
+        "observations": 1153,
+        "percent": 18.015625
       },
       "$\\text{NCL}_1^*$": {
         "regions": [
@@ -431,7 +518,8 @@
           11,
           12
         ],
-        "observations": 2975
+        "observations": 2975,
+        "percent": 46.484375
       },
       "$\\text{NCL}_2^*$": {
         "regions": [
@@ -443,7 +531,8 @@
           11,
           13
         ],
-        "observations": 2259
+        "observations": 2259,
+        "percent": 35.296875
       },
       "$\\text{NCL}_3^*$": {
         "regions": [
@@ -455,7 +544,8 @@
           11,
           14
         ],
-        "observations": 3073
+        "observations": 3073,
+        "percent": 48.015625
       }
     }
   }

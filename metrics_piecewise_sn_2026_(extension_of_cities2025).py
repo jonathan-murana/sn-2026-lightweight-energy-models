@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1TmJv_YZ4m51LQMXUL0yyhTJJ_cbkbIHd
 """
 
-#anterior
+# Previous version
 #https://colab.research.google.com/drive/1JXlRsnI4t0tUSY2P7ej6YkepB2s2vmao#scrollTo=qgZgM_4zzBto
 
 from pathlib import Path
@@ -23,13 +23,13 @@ import seaborn as sns
 import numpy as np
 import pulp
 
-# Las trazas se encuentran junto a este script.
+# Trace files are located next to this script.
 DATA_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = DATA_DIR / 'salida'
 SPLIT_RANDOM_STATE = 11
 
-# Registro acumulativo: agregar nuevas tablas a esta lista conserva las anteriores.
-# Cada ejecucion vuelve a calcular y escribir todas las tablas registradas.
+# Cumulative registry: adding tables to this list preserves the existing ones.
+# Each run recalculates and writes all registered tables.
 TABLE_EXPERIMENTS = [
     {
         'train': 'CN',
@@ -124,16 +124,17 @@ TABLE_EXPERIMENTS = [
             'regions': 'observaciones_por_region_por_nodo.tex',
             'selections': 'resumen_cross_node_L_origen.tex',
         },
-        'title': r'Number of observations in the training regions used by each model and source node. All observations in each selected region are counted, independently of the training split; each region is counted once.',
+        'title': r'Number of observations in the training regions used by each model and source node, shown as count (percentage of the node total). Each region is counted once using all its observations, independently of the training split. Mean reports the unweighted averages of counts and node percentages.',
+        'caption_examples': (('BN', 'CN'), (r'$\text{NCL}_1$', 'DAM')),
         'label': 'tab:observaciones_por_modelo_por_nodo',
         'filename': 'observaciones_por_modelo_por_nodo.tex',
     },
 ]
 
-"""funciones auxiliares"""
+"""Helper functions."""
 
 def get_data(data):
-    # computing total energy
+    # Compute total energy.
     data['TotalEnergy'] = data['Energy(PKG)[J]']  + data['Energy(DRAM)[J]']
     data = data[data['Experiment']!='sleep'].copy()
     data.insert(0, 'TotalEnergy',  data.pop('TotalEnergy'))
@@ -142,7 +143,7 @@ def get_data(data):
     data = data.drop(columns=['Frequency'])
     return data[['TotalEnergy','L3','flops_DP(256)','L2','flops_DP(128)','flops_DP(scalar)','cycles','flops_DP(512)','eTime[s]','instructions','L1']]
 
-"""carga de trazas"""
+"""Trace loading."""
 
 def load_traces():
     return {
@@ -155,7 +156,7 @@ def load_traces():
 """
 
 def prepare_reference_nodes(data_train, data_test, source_projection=None):
-    """Prepara el calculo de referencia usando una unica proyeccion del origen."""
+    """Prepare the reference calculation using a single source-node projection."""
 
     df_train = data_train[['L3', 'L2', 'cycles', 'TotalEnergy']].copy()
     df_test = data_test[['L3', 'L2', 'cycles', 'TotalEnergy']].copy()
@@ -167,11 +168,11 @@ def prepare_reference_nodes(data_train, data_test, source_projection=None):
         model_train_ = source_projection
     df_train['L'] = (model_train_.coef_[0] * df_train['L3'] + model_train_.coef_[1] * df_train['L2'])
 
-    # ANTES: cada destino ajustaba sus propios coeficientes de L.
+    # BEFORE: each destination fitted its own coefficients for L.
     # model_test_ = LinearRegression()
     # model_test_.fit(df_test[['L3', 'L2']], df_test['TotalEnergy'])
     # df_test['L'] = (model_test_.coef_[0] * df_test['L3'] + model_test_.coef_[1] * df_test['L2'])
-    # AHORA: L del destino reutiliza exclusivamente los coeficientes del origen.
+    # NOW: L on the destination uses only the source-node coefficients.
     df_test['L'] = (model_train_.coef_[0] * df_test['L3'] + model_train_.coef_[1] * df_test['L2'])
 
     normalized_train_df= pd.DataFrame( MinMaxScaler().fit_transform(df_train), columns=df_train.columns).reset_index(drop=True)
@@ -209,11 +210,11 @@ def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=N
     #print(zones_train)
     #print(zones_test)
 
-    # Guardar sets de test por zona
+    # Store test sets by region.
     test_sets = {}
     models = {}
 
-    # Generar splits por zona (solo una vez)
+    # Generate splits for each region only once.
     for z in zones_train:
 
         x_zone_train = x_train[x_train.z== z].copy()
@@ -238,13 +239,13 @@ def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=N
         #print(X_train.head())
         #break
 
-        # Entrenar modelo en training set
+        # Fit the model on the training set.
         model = LinearRegression().fit(X_train_train, y_train_train)
 
         models[z] = model
         test_sets[z] = (X_test_test.reset_index(drop=True), y_test_test.reset_index(drop=True))
 
-    # Evaluar cada modelo contra todos los test sets
+    # Evaluate each model on all test sets.
     final = []
 
     for z_train, model in models.items():
@@ -256,24 +257,24 @@ def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=N
             final.append({
                 'trained_on': z_train,
                 'tested_on': z_test,
-                'rmse': rmse * 100  # escalar por 100 si querés porcentaje
+                'rmse': rmse * 100  # Scale normalized RMSE by 100.
             })
 
     return pd.DataFrame(final)
 
 def get_matrix(data_train, data_test, miLabel, source_projection=None):
-  # Ejecutar
+  # Run the regional evaluations.
   final = lineal_by_zone_all(
       data_train, data_test, miLabel, 'RMSE', source_projection
   )
   #print(final)
-  # Pivotear a matriz 16x16
+  # Pivot the results into a 16x16 matrix.
   rmse_matrix = final.pivot(index='trained_on', columns='tested_on', values='rmse')
   return rmse_matrix
 
 
 def split_training_test_validation(data, random_state=SPLIT_RANDOM_STATE):
-    """Divide registros antes de ajustar cualquier transformacion supervisada."""
+    """Split records before fitting any supervised transformation."""
     if not data.index.is_unique:
         raise ValueError('Cada registro debe tener un indice unico')
     training, remaining = train_test_split(
@@ -295,7 +296,7 @@ def piecewise_features(data, projection):
 
 
 def transform_partition(data, fitted):
-    """Aplica la proyeccion, escalas y limites aprendidos solo en training."""
+    """Apply the projection, scales, and bounds learned only from training."""
     features = piecewise_features(data, fitted['projection'])
     normalized = pd.DataFrame(
         fitted['feature_scaler'].transform(features),
@@ -304,8 +305,8 @@ def transform_partition(data, fitted):
     normalized['real'] = fitted['energy_scaler'].transform(
         data[['TotalEnergy']]
     ).ravel()
-    # Mismos umbrales para las tres particiones. Los valores fuera del rango
-    # de training se asignan a la zona extrema; no se recortan las variables.
+    # Use the same thresholds for all three partitions. Values outside the
+    # training range are assigned to an outer region without clipping features.
     thresholds = np.array([0.25, 0.5, 0.75])
     l_bins = np.searchsorted(thresholds, normalized['L'], side='left')
     cycle_bins = np.searchsorted(thresholds, normalized['cycles'], side='left')
@@ -336,7 +337,7 @@ def fit_training_piecewise(training):
 
 
 def partition_error_matrix(prepared, fitted, partition_name):
-    """Evalua los mismos modelos fijos sobre una particion completa."""
+    """Evaluate the same fixed models on an entire partition."""
     matrix = pd.DataFrame(
         index=pd.Index(range(16), name='trained_on'),
         columns=pd.Index(range(16), name='tested_on'), dtype=float,
@@ -362,7 +363,7 @@ def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
     }
     selection_matrix = partition_error_matrix(prepared['test'], fitted, 'test')
     selections = get_model_selections(selection_matrix)
-    # La seleccion queda cerrada antes de consultar los errores de validation.
+    # Finalize model selection before inspecting validation errors.
     prepared['validation'] = transform_partition(partitions['validation'], fitted)
     validation_matrix = partition_error_matrix(prepared['validation'], fitted, 'validation')
     membership = pd.concat([
@@ -404,7 +405,7 @@ def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
     }
 
 def plot_matrix(rmse_matrix, label):
-  # Dibujar heatmap
+  # Draw the heatmap.
   plt.figure(figsize=(20, 20))
   sns.heatmap(rmse_matrix, annot=True, fmt=".2f", cmap="magma", square=True, cbar_kws={'label': 'RMSE'})
   plt.title(label+". RMSE. Todos contra todos")
@@ -413,7 +414,7 @@ def plot_matrix(rmse_matrix, label):
   plt.tight_layout()
   plt.show()
 
-"""## def evaluation"""
+"""Model evaluation."""
 
 def heuristic(matrix):
   n= int(math.sqrt(len(matrix)))
@@ -435,69 +436,69 @@ def solver(matrix, max_distinct_rows,same_row):
     num_rows = len(matrix)
     num_cols = len(matrix[0])
 
-    # Crear el problema de optimización
+    # Create the optimization problem.
     prob = pulp.LpProblem("Cell_Selection_MinimizeError", pulp.LpMinimize)
 
-    # Variables binarias para cada celda
+    # Binary variables for each cell.
     cells = {(row, col): pulp.LpVariable(f'cell_{row}_{col}', 0, 1, pulp.LpBinary)
              for row in range(num_rows) for col in range(num_cols)}
 
-    # Variables binarias para marcar si una fila es usada
+    # Binary variables indicating whether each row is used.
     row_marker = {row: pulp.LpVariable(f'row_marker_{row}', 0, 1, pulp.LpBinary)
                   for row in range(num_rows)}
 
-    # Función objetivo: minimizar la suma del error total
+    # Objective: minimize the sum of the selected errors.
     prob += pulp.lpSum(cells[(row, col)] * matrix[row][col]
                        for row in range(num_rows) for col in range(num_cols))
 
     if same_row:
-        # Variables binarias para cada posible valor de row % 4
+        # Binary variables for each possible value of row % 4.
         mod4_vars = {
             k: pulp.LpVariable(f'mod4_{k}', 0, 1, pulp.LpBinary)
             for k in range(4)
         }
 
-        # Solo se puede activar un único valor de mod4
+        # Activate exactly one value of mod4.
         prob += pulp.lpSum(mod4_vars[k] for k in range(4)) == 1
 
-        # Las filas solo pueden ser seleccionadas si su mod4 está activo
+        # Rows can be selected only if their mod4 value is active.
         for row in range(num_rows):
             mod_class = row % 4
             prob += row_marker[row] <= mod4_vars[mod_class]
 
 
-    # Restricción: exactamente una celda por columna
+    # Constraint: select exactly one cell per column.
     for col in range(num_cols):
         prob += pulp.lpSum(cells[(row, col)] for row in range(num_rows)) == 1
 
-    # Relación entre celda seleccionada y su fila marcada
+    # Link each selected cell to its row marker.
     for row in range(num_rows):
         for col in range(num_cols):
             prob += row_marker[row] >= cells[(row, col)]
 
-    # Restricción: máximo de filas diferentes
+    # Constraint: limit the number of distinct rows.
     prob += pulp.lpSum(row_marker[row] for row in range(num_rows)) <= max_distinct_rows
     #print(num_rows)
 
-    # Resolver
-    prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=300))  # 5 minutos
+    # Solve the optimization problem.
+    prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=300))  # 5 minutes
     if prob.status != pulp.LpStatusOptimal:
         raise RuntimeError(f'CBC no encontro una solucion optima: {pulp.LpStatus[prob.status]}')
 
 
-    # Extraer celdas seleccionadas
+    # Extract the selected cells.
     selected_cells = [(row, col) for (row, col), var in cells.items() if pulp.value(var) == 1]
     #print(selected_cells)
     return [fila for fila, col in sorted(selected_cells, key=lambda x: x[1])]
 
-"""## evaluations utils"""
+"""Evaluation utilities."""
 
 def get_cells_from_list_col_row(df, index_list):
     """
     df: DataFrame
-    index_list: lista tal que:
-        - la posición en la lista indica la columna
-        - el valor en la lista indica la fila
+    index_list: a list where:
+        - the position in the list identifies the column
+        - the value at that position identifies the row
     """
     df_reset = df.reset_index(drop=True)
     df_reset.columns = range(df_reset.shape[1])
@@ -510,11 +511,11 @@ def get_cells_from_list_col_row(df, index_list):
 
 def rmse_table_latex(rows, model_names, title, label):
     """
-    rows: lista de listas
-          cada fila = [rmse_global, cell0, cell1, ..., cell15]
-    model_names: lista de strings (una por fila)
-    title: caption de la tabla
-    label: label LaTeX
+    rows: list of lists
+          each row = [rmse_global, cell0, cell1, ..., cell15]
+    model_names: list of strings (one per row)
+    title: table caption
+    label: LaTeX label
     """
 
     if len(rows) != len(model_names) or any(len(row) != 17 for row in rows):
@@ -555,7 +556,7 @@ def rmse_table_latex(rows, model_names, title, label):
     return "\n".join(latex)
 
 def get_model_selections(matrix_orig):
-    """Selecciona E4 y BN usando exclusivamente la matriz de seleccion."""
+    """Select E4 and BN using only the selection matrix."""
     return [
         ('PM', list(range(16))),
         (r'$\text{E}_4$', solver(matrix_orig.values, 4, False)),
@@ -571,7 +572,7 @@ def get_model_selections(matrix_orig):
 
 
 def evaluate_models(matrix_orig, matrix, selections=None):
-    """Evalua selecciones fijadas antes de consultar la matriz de evaluacion."""
+    """Evaluate selections fixed before inspecting the evaluation matrix."""
     if matrix_orig.shape != (16, 16) or matrix.shape != (16, 16):
         raise ValueError('Los modelos requieren las 16 zonas en ambas matrices')
     if not (matrix_orig.index.equals(matrix.index)
@@ -590,7 +591,7 @@ def evaluate_models(matrix_orig, matrix, selections=None):
 
 
 def compute_pm_differences(node_tables):
-    """Diferencias absolutas firmadas, antes de cualquier redondeo de salida."""
+    """Compute signed RMSE differences before any output rounding."""
     if not node_tables:
         raise ValueError('Se necesita al menos un nodo para comparar con PM')
     differences = pd.DataFrame()
@@ -611,7 +612,7 @@ def compute_pm_differences(node_tables):
 
 
 def compute_pm_cell_differences(table):
-    """Resta el PM de cada celda y promedia las 16 diferencias sin redondear."""
+    """Subtract PM in each cell and average the 16 unrounded differences."""
     if not table.index.is_unique or 'PM' not in table.index:
         raise ValueError('La tabla necesita modelos unicos y una fila PM')
     columns = [f'cell_{cell}' for cell in range(16)]
@@ -657,7 +658,7 @@ def pm_difference_table_latex(differences, title, label, cellwise=False):
 
 
 def count_region_observations(traces, nodes):
-    """Conteos sobre datos completos, con la grilla de la referencia original."""
+    """Count all observations using the original reference grid."""
     counts = pd.DataFrame(index=pd.Index(range(16), name='Region'))
     for node in nodes:
         data = traces[node]
@@ -669,7 +670,7 @@ def count_region_observations(traces, nodes):
             MinMaxScaler().fit_transform(features), columns=features.columns,
             index=data.index,
         )
-        # pd.cut reproduce los limites y la convencion de la referencia.
+        # pd.cut reproduces the reference boundaries and binning convention.
         l_bins = pd.cut(normalized['L'], 4, labels=False)
         cycle_bins = pd.cut(normalized['cycles'], 4, labels=False)
         regions = 4 * l_bins + cycle_bins
@@ -704,7 +705,7 @@ def region_observations_table_latex(counts, title, label):
 
 
 def count_model_training_observations(region_counts, selections_by_node):
-    """Suma todos los puntos de la union de celdas usadas por cada modelo."""
+    """Count all observations in the union of training cells used by each model."""
     first_node = region_counts.columns[0]
     counts = pd.DataFrame(
         index=pd.Index(selections_by_node[first_node], name='Model')
@@ -713,9 +714,9 @@ def count_model_training_observations(region_counts, selections_by_node):
         selections = selections_by_node[node]
         if set(counts.index) != set(selections):
             raise ValueError('Los nodos deben usar los mismos modelos')
-        # Las selecciones asignan un modelo local a cada celda de evaluacion.
-        # Una celda de entrenamiento reutilizada se cuenta una sola vez.
-        # No se aplica ninguna fraccion de training: se cuenta la celda completa.
+        # Selections assign a local model to each evaluation cell.
+        # Count a reused training cell only once.
+        # Apply no training fraction: count all observations in each cell.
         counts[node] = [
             int(region_counts.loc[sorted(set(selections[model])), node].sum())
             for model in counts.index
@@ -723,28 +724,67 @@ def count_model_training_observations(region_counts, selections_by_node):
     return counts
 
 
-def model_training_observations_table_latex(counts, title, label):
+def summarize_model_training_observations(counts, node_totals):
+    """Add node percentages and unweighted means before rounding."""
+    totals = node_totals.reindex(counts.columns)
+    if not np.isfinite(totals).all() or (totals <= 0).any():
+        raise ValueError('Each node must have a positive, finite observation total')
+    percentages = counts.div(totals, axis='columns') * 100
+    summary = counts.copy()
+    for node in counts.columns:
+        summary[f'{node}_percent'] = percentages[node]
+    summary['mean_observations'] = counts.mean(axis=1)
+    summary['mean_percent'] = percentages.mean(axis=1)
+    return summary
+
+
+def model_training_observations_caption(title, region_counts, selections, examples):
+    """Explain the caption examples using the actual selected cells and counts."""
+    descriptions = []
+    for model, node in examples:
+        regions = sorted(set(selections[node][model]))
+        terms = [int(region_counts.loc[region, node]) for region in regions]
+        count = sum(terms)
+        total = int(region_counts[node].sum())
+        cells = ','.join(str(region) for region in regions)
+        addition = '+'.join(str(term) for term in terms)
+        descriptions.append(
+            f'{model} on {node} uses cells ' + '$' + cells + '$: '
+            + '$' + addition + f'={count}' + '$ observations '
+            + f'({100 * count / total:.2f}' + r'\% of ' + str(total) + ')'
+        )
+    if not descriptions:
+        return title
+    return title + ' Examples: ' + '; '.join(descriptions) + '.'
+
+
+def model_training_observations_table_latex(summary, nodes, title, label):
     latex = [
         r'\begin{table}[!h]',
         r'\color{blue}',
         r'\centering',
         rf'\caption{{{title}}}',
         rf'\label{{{label}}}',
-        r'\begin{tabular}{l' + 'r' * len(counts.columns) + '}',
+        r'\begin{tabular}{l' + 'r' * (len(nodes) + 1) + '}',
         r'\toprule',
-        'Model & ' + ' & '.join(counts.columns) + r' \\',
+        'Model & ' + ' & '.join(nodes) + r' & Mean \\',
         r'\midrule',
     ]
-    for model, row in counts.iterrows():
-        latex.append(
-            str(model) + ' & ' + ' & '.join(str(int(value)) for value in row) + r' \\'
+    for model, row in summary.iterrows():
+        values = [
+            f'{int(row[node])} ({row[f"{node}_percent"]:.2f}' + r'\%)'
+            for node in nodes
+        ]
+        values.append(
+            f'{row["mean_observations"]:.2f} ({row["mean_percent"]:.2f}' + r'\%)'
         )
+        latex.append(str(model) + ' & ' + ' & '.join(values) + r' \\')
     latex.extend([r'\bottomrule', r'\end{tabular}', r'\end{table}'])
     return '\n'.join(latex)
 
 
 def build_cross_node_summary(traces, nodes, matrix_cache=None):
-    """Selecciona en origen y evalua todos los destinos con el mismo L de origen."""
+    """Select on the source node and evaluate all destinations using its L."""
     if matrix_cache is None:
         matrix_cache = {}
     summary = pd.DataFrame()
@@ -771,7 +811,7 @@ def build_cross_node_summary(traces, nodes, matrix_cache=None):
         return matrix_cache[key]
 
     for source in nodes:
-        # Una sola estimacion de coeficientes por origen para todos sus destinos.
+        # Fit the coefficients once per source node for all its destinations.
         projection = LinearRegression().fit(
             traces[source][['L3', 'L2']], traces[source]['TotalEnergy']
         )
@@ -828,7 +868,7 @@ def cross_node_summary_table_latex(summary, nodes, title, label):
 
 
 def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
-    """Regenera todas las tablas registradas, con archivos individuales y conjunto."""
+    """Regenerate all registered tables as individual files and a combined document."""
     if experiments is None:
         experiments = TABLE_EXPERIMENTS
     if not experiments:
@@ -918,19 +958,36 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
                 node: source_metadata[node]['selected_rows']
                 for node in region_counts.columns
             }
-            frame = count_model_training_observations(region_counts, selections)
+            counts = count_model_training_observations(region_counts, selections)
+            node_totals = region_counts.sum(axis=0)
+            frame = summarize_model_training_observations(counts, node_totals)
+            title = model_training_observations_caption(
+                derived['title'], region_counts, selections,
+                derived.get('caption_examples', ()),
+            )
             latex_code = model_training_observations_table_latex(
-                frame, derived['title'], derived['label']
+                frame, region_counts.columns, title, derived['label']
             )
             metadata_by_table[derived['filename']] = {
                 'counting': 'All observations in the union of selected training regions; no split fraction',
                 'selection': 'Source-node selections from the cross-node reference experiment',
                 'sources': derived['sources'],
+                'node_totals': {node: int(total) for node, total in node_totals.items()},
+                'percentage': '100 * observations / full source-node total',
+                'mean': 'Unweighted arithmetic means of counts and node percentages, before rounding',
+                'means': {
+                    model: {
+                        'observations': float(frame.loc[model, 'mean_observations']),
+                        'percent': float(frame.loc[model, 'mean_percent']),
+                    }
+                    for model in frame.index
+                },
                 'nodes': {
                     node: {
                         model: {
                             'regions': sorted(set(selection)),
                             'observations': int(frame.loc[model, node]),
+                            'percent': float(frame.loc[model, f'{node}_percent']),
                         }
                         for model, selection in selections[node].items()
                     }
@@ -955,54 +1012,56 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
         )
         results.append((derived, latex_code, differences))
 
-    # Escribir despues de calcular todas las tablas evita salidas parciales
-    # cuando falla alguno de los experimentos.
+    # Write files after computing all tables to avoid partial outputs
+    # if any experiment fails.
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     for experiment, latex_code, frame in results:
         table_path = output_dir / experiment['filename']
-        header = '% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py\n'
+        header = '% Generated by metrics_piecewise_sn_2026_(extension_of_cities2025).py\n'
         if experiment.get('kind') == 'pm_difference':
             header += (
-                '% Delta = mean_RMSE(modelo) - mean_RMSE(PM), en la misma escala RMSE x 100.\n'
-                '% Media aritmetica no ponderada entre nodos; calculo sin redondear.\n'
-                '% Fuentes: ' + ', '.join(experiment['sources'].values()) + '\n'
+                '% Delta = mean_RMSE(model) - mean_RMSE(PM), on the same RMSE x 100 scale.\n'
+                '% Unweighted arithmetic mean across nodes; computed before rounding.\n'
+                '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
         elif experiment.get('kind') == 'pm_cell_difference':
             header += (
-                '% Delta_c = RMSE(modelo, celda_c) - RMSE(PM, celda_c).\n'
-                '% Misma escala RMSE x 100; media de las 16 diferencias sin redondear.\n'
-                '% Fuentes: ' + ', '.join(experiment['sources'].values()) + '\n'
+                '% Delta_c = RMSE(model, cell_c) - RMSE(PM, cell_c).\n'
+                '% Same RMSE x 100 scale; mean of the 16 unrounded differences.\n'
+                '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
         elif experiment.get('kind') == 'region_observations':
             header += (
-                '% Conteos por region usando todos los registros sin Experiment=sleep.\n'
-                '% Sin particiones: proyeccion L, normalizacion y grilla ajustadas por nodo completo.\n'
-                '% Region = 4 * L_bin + cycles_bin; limites pd.cut como en la referencia.\n'
+                '% Counts per region using all records except Experiment=sleep.\n'
+                '% No split: fit the L projection, normalization, and grid on each full node.\n'
+                '% Region = 4 * L_bin + cycles_bin; pd.cut boundaries match the reference.\n'
             )
         elif experiment.get('kind') == 'cross_node_summary':
             header += (
-                '% Cross-node de referencia: split 70/30 por region, semilla 11.\n'
-                '% L se ajusta solo en origen y se aplica sin reajuste en todos los destinos.\n'
-                '% Se conservan la normalizacion independiente por nodo y las selecciones del origen.\n'
+                '% Cross-node reference: 70/30 split per region, seed 11.\n'
+                '% Fit L only on the source node and apply it to all destinations without refitting.\n'
+                '% Preserve independent normalization per node and source-node selections.\n'
             )
         elif experiment.get('kind') == 'model_training_observations':
             header += (
-                '% Suma de todos los puntos de las celdas de entrenamiento seleccionadas por modelo.\n'
-                '% Cada celda se cuenta una sola vez; no se aplica el porcentaje de training.\n'
-                '% E4 y BN conservan las selecciones del nodo origen en el experimento cross-node.\n'
-                '% Fuentes: ' + ', '.join(experiment['sources'].values()) + '\n'
+                '% Count all observations in the training cells selected by each model.\n'
+                '% Count each cell once; do not apply the training fraction.\n'
+                '% Cell format: observations (100 * observations / full node total).\n'
+                '% Mean: unweighted means of observations and node percentages, before rounding.\n'
+                '% E4 and BN retain the source-node selections from the cross-node experiment.\n'
+                '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
         else:
-            header += f"% Entrenamiento: {experiment['train']}; evaluacion: {experiment['test']}\n"
-        header += '% Paquetes requeridos: amsmath, booktabs, multirow, xcolor\n'
+            header += f"% Training: {experiment['train']}; evaluation: {experiment['test']}\n"
+        header += '% Required packages: amsmath, booktabs, multirow, xcolor\n'
         if experiment['filename'] in audits:
             header += (
-                '% Particion global 60/20/20: ajuste en training, seleccion en test,\n'
-                '% errores reportados exclusivamente en validation.\n'
+                '% Global 60/20/20 split: fit on training, select on test,\n'
+                '% and report errors exclusively on validation.\n'
             )
         table_path.write_text(header + latex_code + '\n', encoding='utf-8')
-        # Guardar la precision completa permite auditar el redondeo de LaTeX.
+        # Save full precision so LaTeX rounding can be audited.
         frame.to_csv(table_path.with_suffix('.csv'))
         if experiment['filename'] in metadata_by_table:
             table_path.with_name(table_path.stem + '_metadata.json').write_text(

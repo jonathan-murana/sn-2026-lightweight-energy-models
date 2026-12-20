@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 
-# Trazas de entrada locales: no publicar en GitHub.
+# Local input traces: do not publish to GitHub.
 /CN.txt
 /ESB.txt
 /DAM.txt

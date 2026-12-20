@@ -31,7 +31,7 @@ class ExperimentTablesTests(unittest.TestCase):
             results = pd.read_csv(output_dir / Path(cn['filename']).with_suffix('.csv'))
             self.assertEqual(results.shape, (10, 18))
             self.assertTrue(np.isfinite(results.iloc[:, 1:].to_numpy()).all())
-            # Referencia obtenida ejecutando el codigo original, antes del cambio.
+            # Reference obtained by running the original code before the change.
             np.testing.assert_allclose(
                 results['mean_RMSE'],
                 [
@@ -175,6 +175,46 @@ class ModelTrainingObservationCountsTests(unittest.TestCase):
         )
         pd.testing.assert_frame_equal(counts, expected)
 
+    def test_percentages_use_each_node_total_and_average_before_rounding(self):
+        counts = pd.DataFrame(
+            {'A': [3, 1], 'B': [7, 2]},
+            index=pd.Index(['PM', 'Subset'], name='Model'),
+        )
+        # Different node totals distinguish the mean percentage from a pooled ratio.
+        totals = pd.Series({'B': 7, 'A': 3})
+        summary = experiments.summarize_model_training_observations(counts, totals)
+        pd.testing.assert_frame_equal(summary[['A', 'B']], counts)
+        np.testing.assert_allclose(
+            summary.loc['Subset', ['A_percent', 'B_percent']],
+            [100 / 3, 200 / 7], rtol=0, atol=1e-12,
+        )
+        self.assertEqual(summary.loc['Subset', 'mean_observations'], 1.5)
+        self.assertAlmostEqual(summary.loc['Subset', 'mean_percent'], 650 / 21, places=12)
+        self.assertEqual(summary.loc['PM', 'mean_observations'], 5)
+        self.assertEqual(summary.loc['PM', 'mean_percent'], 100)
+
+    def test_caption_examples_sum_actual_unique_cells_for_each_node(self):
+        regions = pd.DataFrame({
+            'CN': [10, 20, 30, 40],
+            'DAM': [50, 60, 70, 80],
+        })
+        ncl1 = r'$\text{NCL}_1$'
+        selections = {
+            'CN': {'BN': [1, 1, 3, 3]},
+            'DAM': {ncl1: [0, 2, 0, 2]},
+        }
+        caption = experiments.model_training_observations_caption(
+            'Counts.', regions, selections, (('BN', 'CN'), (ncl1, 'DAM'))
+        )
+        self.assertIn(
+            r'BN on CN uses cells $1,3$: $20+40=60$ observations (60.00\% of 100)',
+            caption,
+        )
+        self.assertIn(
+            ncl1 + r' on DAM uses cells $0,2$: $50+70=120$ observations (46.15\% of 260)',
+            caption,
+        )
+
 
 class PMDifferenceTests(unittest.TestCase):
     def test_cell_differences_use_the_matching_pm_cell_and_mean_before_rounding(self):
@@ -184,7 +224,7 @@ class PMDifferenceTests(unittest.TestCase):
         table = pd.DataFrame(
             [baseline + expected, baseline], index=['E4', 'PM'], columns=columns
         )
-        # El promedio se obtiene de las celdas, no de otra columna de entrada.
+        # Compute the mean from the cells rather than another input column.
         table.insert(0, 'mean_RMSE', [999.0, 0.0])
         differences = experiments.compute_pm_cell_differences(table)
         self.assertEqual(list(differences.columns), ['Mean'] + columns)
@@ -313,7 +353,7 @@ class ValidationProtocolTests(unittest.TestCase):
                     & (membership['zone'] == zone)
                 ]
                 validation = self.data.loc[row_ids]
-                # Calculo independiente en joules, sin usar la matriz de errores.
+        # Compute independently in joules without using the error matrix.
                 l_values = (
                     fitted['projection'].coef_[0] * validation['L3'].to_numpy()
                     + fitted['projection'].coef_[1] * validation['L2'].to_numpy()
