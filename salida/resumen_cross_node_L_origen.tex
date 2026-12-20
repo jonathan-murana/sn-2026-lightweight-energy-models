@@ -1,0 +1,30 @@
+% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py
+% Cross-node de referencia: split 70/30 por region, semilla 11.
+% L se ajusta solo en origen y se aplica sin reajuste en todos los destinos.
+% Se conservan la normalizacion independiente por nodo y las selecciones del origen.
+% Paquetes requeridos: amsmath, booktabs, multirow, xcolor
+\begin{table}[!h]
+\color{blue}
+\centering
+\setlength{\tabcolsep}{1.6pt}
+\caption{$\overline{\text{RMSE}}$ for all models across all studied nodes. Columns are grouped by training node, with each group reporting results over all evaluation nodes. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.}
+\label{tab:rmse_global_summary}
+\begin{tabular}{lrrrrcrrrrcrrrrcrrrr}
+\toprule
+ & \multicolumn{4}{c}{Train CN} && \multicolumn{4}{c}{Train ESB} && \multicolumn{4}{c}{Train DAM} && \multicolumn{4}{c}{Train SKN} \\
+\cmidrule(lr){2-5}\cmidrule(lr){7-10}\cmidrule(lr){12-15}\cmidrule(lr){17-20}
+Model & CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN \\
+\midrule
+PM & 4.7 & 10.8 & 8.1 & 9.7 && 13.0 & 4.2 & 14.4 & 17.1 && 8.5 & 10.5 & 6.4 & 11.7 && 8.5 & 13.5 & 9.8 & 6.4 \\
+$\text{E}_4$ & 5.6 & 11.4 & 8.2 & 9.5 && 13.1 & 4.9 & 14.2 & 17.4 && 8.6 & 11.3 & 6.7 & 11.5 && 8.5 & 14.4 & 9.7 & 6.7 \\
+BN & 7.1 & 14.3 & 8.8 & 10.3 && 12.9 & 7.0 & 13.4 & 17.1 && 9.2 & 12.0 & 7.0 & 12.2 && 8.6 & 14.3 & 8.9 & 7.0 \\
+$\text{NCL}_1$ & 9.4 & 16.7 & 10.6 & 12.5 && 14.1 & 10.3 & 12.3 & 15.6 && 9.4 & 13.0 & 7.7 & 13.6 && 8.9 & 14.7 & 8.7 & 7.2 \\
+$\text{NCL}_2$ & 7.5 & 14.9 & 8.9 & 10.1 && 13.3 & 7.3 & 14.1 & 17.8 && 10.0 & 13.1 & 7.4 & 12.2 && 9.0 & 15.9 & 10.1 & 7.4 \\
+$\text{NCL}_3$ & 9.5 & 16.0 & 13.1 & 12.8 && 15.9 & 9.1 & 18.4 & 21.2 && 9.3 & 12.6 & 7.1 & 11.6 && 8.3 & 13.5 & 11.1 & 8.2 \\
+$\text{NCL}_4$ & 19.3 & 25.3 & 22.5 & 22.0 && 25.9 & 17.7 & 22.9 & 26.3 && 17.6 & 18.2 & 14.2 & 19.7 && 14.0 & 12.9 & 12.8 & 11.9 \\
+$\text{NCL}_1^*$ & 6.8 & 12.8 & 9.3 & 11.2 && 12.3 & 5.7 & 13.4 & 15.9 && 8.3 & 11.4 & 6.9 & 12.6 && 8.6 & 13.5 & 9.3 & 6.6 \\
+$\text{NCL}_2^*$ & 5.8 & 12.0 & 8.4 & 9.9 && 13.5 & 5.2 & 15.2 & 17.7 && 8.5 & 11.1 & 6.6 & 11.7 && 8.4 & 14.2 & 10.2 & 6.9 \\
+$\text{NCL}_3^*$ & 9.2 & 15.8 & 12.8 & 12.8 && 16.8 & 8.6 & 19.2 & 21.5 && 8.5 & 11.4 & 6.8 & 11.3 && 8.6 & 13.7 & 11.6 & 8.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

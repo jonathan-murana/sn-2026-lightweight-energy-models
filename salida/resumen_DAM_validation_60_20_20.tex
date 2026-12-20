@@ -1,0 +1,31 @@
+% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py
+% Entrenamiento: DAM; evaluacion: DAM
+% Paquetes requeridos: amsmath, booktabs, multirow, xcolor
+% Particion global 60/20/20: ajuste en training, seleccion en test,
+% errores reportados exclusivamente en validation.
+\begin{table}[!h]
+\color{blue}
+\setlength{\tabcolsep}{2.5pt}
+%\setlength{\abovecaptionskip}{1pt}
+%\setlength{\belowcaptionskip}{1pt}
+\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in DAM (60/20/20 training/test/validation)}
+\label{tab:resumen_DAM_validation_60_20_20}
+\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\toprule
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
+\cmidrule(lr){3-18}
+ & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\midrule
+PM & 6.7 & 3.7 & 4.8 & 5.8 & 9.3 & 12.7 & 8.9 & 8.0 & 10.1 & 4.2 & 5.7 & 7.7 & 7.2 & 3.5 & 3.8 & 5.1 & 6.9 \\
+$\text{E}_4$ & 6.9 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.3 & 4.4 & 5.7 & 8.5 & 7.9 & 5.1 & 4.1 & 6.9 & 7.4 \\
+BN & 7.1 & 4.4 & 4.9 & 5.8 & 12.6 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_1$ & 8.8 & 3.7 & 5.0 & 7.0 & 16.5 & 12.7 & 11.4 & 13.5 & 18.5 & 4.2 & 5.8 & 9.4 & 8.7 & 3.5 & 3.8 & 6.8 & 10.1 \\
+$\text{NCL}_2$ & 7.2 & 3.5 & 4.8 & 6.2 & 14.7 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_3$ & 7.3 & 4.4 & 4.9 & 5.8 & 12.6 & 12.3 & 9.0 & 8.0 & 10.5 & 6.1 & 6.2 & 7.7 & 7.3 & 5.7 & 4.0 & 5.1 & 6.6 \\
+$\text{NCL}_4$ & 16.9 & 68.8 & 41.2 & 17.2 & 9.3 & 21.9 & 13.8 & 9.4 & 10.1 & 16.7 & 12.5 & 10.2 & 7.2 & 9.7 & 8.5 & 6.7 & 6.9 \\
+$\text{NCL}_1^*$ & 7.7 & 3.7 & 5.0 & 7.0 & 9.3 & 12.7 & 11.4 & 13.5 & 10.1 & 4.2 & 5.8 & 9.4 & 7.2 & 3.5 & 3.8 & 6.8 & 10.1 \\
+$\text{NCL}_2^*$ & 6.7 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.1 & 4.4 & 5.7 & 8.5 & 7.2 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_3^*$ & 7.0 & 4.4 & 4.9 & 5.8 & 9.3 & 12.3 & 9.0 & 8.0 & 10.1 & 6.1 & 6.2 & 7.7 & 7.2 & 5.7 & 4.0 & 5.1 & 6.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

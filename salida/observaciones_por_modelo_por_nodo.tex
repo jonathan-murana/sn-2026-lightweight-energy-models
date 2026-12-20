@@ -1,0 +1,28 @@
+% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py
+% Suma de todos los puntos de las celdas de entrenamiento seleccionadas por modelo.
+% Cada celda se cuenta una sola vez; no se aplica el porcentaje de training.
+% E4 y BN conservan las selecciones del nodo origen en el experimento cross-node.
+% Fuentes: observaciones_por_region_por_nodo.tex, resumen_cross_node_L_origen.tex
+% Paquetes requeridos: amsmath, booktabs, multirow, xcolor
+\begin{table}[!h]
+\color{blue}
+\centering
+\caption{Number of observations in the training regions used by each model and source node. All observations in each selected region are counted, independently of the training split; each region is counted once.}
+\label{tab:observaciones_por_modelo_por_nodo}
+\begin{tabular}{lrrrr}
+\toprule
+Model & CN & ESB & DAM & SKN \\
+\midrule
+PM & 6000 & 6400 & 6000 & 6400 \\
+$\text{E}_4$ & 1555 & 1218 & 1602 & 1460 \\
+BN & 1677 & 1550 & 1601 & 1562 \\
+$\text{NCL}_1$ & 1600 & 2043 & 1608 & 1955 \\
+$\text{NCL}_2$ & 1574 & 1907 & 1641 & 1239 \\
+$\text{NCL}_3$ & 1454 & 2098 & 1635 & 2053 \\
+$\text{NCL}_4$ & 1372 & 352 & 1116 & 1153 \\
+$\text{NCL}_1^*$ & 2780 & 2319 & 2420 & 2975 \\
+$\text{NCL}_2^*$ & 2754 & 2183 & 2453 & 2259 \\
+$\text{NCL}_3^*$ & 2634 & 2374 & 2447 & 3073 \\
+\bottomrule
+\end{tabular}
+\end{table}

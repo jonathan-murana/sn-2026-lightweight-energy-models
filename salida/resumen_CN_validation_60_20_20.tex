@@ -1,0 +1,31 @@
+% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py
+% Entrenamiento: CN; evaluacion: CN
+% Paquetes requeridos: amsmath, booktabs, multirow, xcolor
+% Particion global 60/20/20: ajuste en training, seleccion en test,
+% errores reportados exclusivamente en validation.
+\begin{table}[!h]
+\color{blue}
+\setlength{\tabcolsep}{2.5pt}
+%\setlength{\abovecaptionskip}{1pt}
+%\setlength{\belowcaptionskip}{1pt}
+\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in CN (60/20/20 training/test/validation)}
+\label{tab:resumen_CN_validation_60_20_20}
+\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\toprule
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
+\cmidrule(lr){3-18}
+ & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\midrule
+PM & 4.6 & 2.7 & 3.7 & 6.6 & 7.2 & 3.8 & 4.0 & 3.6 & 6.8 & 3.5 & 4.3 & 5.6 & 8.7 & 1.0 & 1.5 & 4.8 & 5.8 \\
+$\text{E}_4$ & 5.8 & 3.0 & 3.7 & 6.6 & 8.2 & 8.7 & 5.2 & 4.0 & 9.5 & 3.5 & 4.6 & 5.8 & 9.5 & 3.1 & 1.5 & 6.2 & 9.4 \\
+BN & 6.9 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.5 & 4.6 & 5.8 & 9.5 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_1$ & 9.3 & 2.7 & 4.5 & 12.2 & 26.0 & 3.8 & 6.6 & 14.6 & 26.3 & 3.5 & 4.6 & 5.8 & 9.5 & 1.0 & 1.7 & 9.9 & 16.7 \\
+$\text{NCL}_2$ & 7.1 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.4 & 4.3 & 6.8 & 11.3 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_3$ & 9.4 & 25.0 & 9.1 & 6.6 & 8.2 & 14.8 & 6.6 & 3.6 & 9.5 & 11.3 & 5.9 & 5.6 & 9.4 & 17.2 & 5.8 & 4.8 & 7.2 \\
+$\text{NCL}_4$ & 18.1 & 73.9 & 38.9 & 17.3 & 7.2 & 40.9 & 24.4 & 10.4 & 6.8 & 11.4 & 6.8 & 6.4 & 8.7 & 17.7 & 7.4 & 5.8 & 5.8 \\
+$\text{NCL}_1^*$ & 6.9 & 2.7 & 4.5 & 12.2 & 7.2 & 3.8 & 6.6 & 14.6 & 6.8 & 3.5 & 4.6 & 5.8 & 8.7 & 1.0 & 1.7 & 9.9 & 16.7 \\
+$\text{NCL}_2^*$ & 5.6 & 3.0 & 3.7 & 9.1 & 7.2 & 5.1 & 4.0 & 6.5 & 6.8 & 3.4 & 4.3 & 6.8 & 8.7 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_3^*$ & 9.1 & 25.0 & 9.1 & 6.6 & 7.2 & 14.8 & 6.6 & 3.6 & 6.8 & 11.3 & 5.9 & 5.6 & 8.7 & 17.2 & 5.8 & 4.8 & 7.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

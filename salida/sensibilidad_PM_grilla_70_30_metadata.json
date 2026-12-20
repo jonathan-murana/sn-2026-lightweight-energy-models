@@ -1,0 +1,118 @@
+{
+  "model": "PM",
+  "split": {
+    "training": 0.7,
+    "test": 0.3
+  },
+  "random_state": 11,
+  "grid_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "same_split_and_preprocessing_for_all_grids": true,
+  "preprocessing_fit_partition": "training",
+  "regression_fit_partition": "training",
+  "evaluation_partition": "test",
+  "minimum_training_samples_per_cell": 2,
+  "metric": "100 * mean of RMSE over occupied test cells, normalized with training energy range",
+  "unsupported_test_cell_policy": "Mark node mean unavailable; never drop test samples that lack a local model",
+  "empty_test_cell_policy": "Exclude undefined cell RMSE; never replace it with zero",
+  "cross_node_mean": "Unweighted mean, available only when all requested nodes are available",
+  "grid": "Equally spaced bins in training-normalized L and cycles; cell = grid_size * L_bin + cycles_bin",
+  "out_of_training_range": "Assign to outer cell without clipping features or energy",
+  "nodes": {
+    "CN": {
+      "source": "CN.txt",
+      "source_sha256": "00a6f301ad703da454fb08dac30fe95058c3b5a66f989c774170474bf8c91e26",
+      "counts": {
+        "training": 4200,
+        "test": 1800
+      },
+      "projection_coefficients": [
+        2.5927435448635792e-08,
+        1.4662048267925178e-08
+      ],
+      "feature_training_min": [
+        0.0020664853756364753,
+        546278000000.0
+      ],
+      "feature_training_max": [
+        1295.4929566589915,
+        1541400000000.0
+      ],
+      "energy_training_min_J": 934.0,
+      "energy_training_range_J": 2849.0
+    },
+    "ESB": {
+      "source": "ESB.txt",
+      "source_sha256": "15e4092d120e3d407dc235c1e8c07b64374f5f9585e72c358367b36b16e733aa",
+      "counts": {
+        "training": 4480,
+        "test": 1920
+      },
+      "projection_coefficients": [
+        3.1231515819399946e-08,
+        1.4063239832722759e-08
+      ],
+      "feature_training_min": [
+        0.0005228211658566778,
+        147195000000.0
+      ],
+      "feature_training_max": [
+        436.7263419355909,
+        477799000000.0
+      ],
+      "energy_training_min_J": 358.0,
+      "energy_training_range_J": 685.0
+    },
+    "DAM": {
+      "source": "DAM.txt",
+      "source_sha256": "68315f85623fcd4161e7a3b8a2ff07324102e6929c4601ee63e04d56b0eddaa4",
+      "counts": {
+        "training": 4200,
+        "test": 1800
+      },
+      "projection_coefficients": [
+        3.8419765564809435e-08,
+        1.2579849943592547e-08
+      ],
+      "feature_training_min": [
+        0.003258388999261488,
+        891746000000.0
+      ],
+      "feature_training_max": [
+        1645.8895625533198,
+        2419970000000.0
+      ],
+      "energy_training_min_J": 1706.0,
+      "energy_training_range_J": 3073.0
+    },
+    "SKN": {
+      "source": "SKN.txt",
+      "source_sha256": "5c71c5fa42cb006a869645cc603a849739d97fe894ca5b00f3431019c3559f1a",
+      "counts": {
+        "training": 4480,
+        "test": 1920
+      },
+      "projection_coefficients": [
+        1.5226927375803992e-08,
+        1.1548678026017781e-08
+      ],
+      "feature_training_min": [
+        0.0036108204137506347,
+        1126080000000.0
+      ],
+      "feature_training_max": [
+        1203.6148841656786,
+        2778930000000.0
+      ],
+      "energy_training_min_J": 1300.0,
+      "energy_training_range_J": 3047.0
+    }
+  }
+}

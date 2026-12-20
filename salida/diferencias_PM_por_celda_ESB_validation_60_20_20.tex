@@ -1,0 +1,30 @@
+% Generado por metrics_piecewise_sn_2026_(extension_of_cities2025).py
+% Delta_c = RMSE(modelo, celda_c) - RMSE(PM, celda_c).
+% Misma escala RMSE x 100; media de las 16 diferencias sin redondear.
+% Fuentes: resumen_ESB_validation_60_20_20.tex
+% Paquetes requeridos: amsmath, booktabs, multirow, xcolor
+\begin{table}[!h]
+\color{blue}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\caption{Differences in validation RMSE relative to PM in each grid cell of ESB. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.}
+\label{tab:diferencias_PM_por_celda_ESB_validation_60_20_20}
+\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\toprule
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
+\cmidrule(lr){3-18}
+ & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\midrule
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.917 & +1.103 & 0.000 & +0.811 & 0.000 & 0.000 & +0.859 & +2.180 & +1.307 & +1.622 & +0.684 & -0.234 & +5.463 & +0.612 & +0.141 & +0.122 & 0.000 \\
+BN & +3.684 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.612 & +0.141 & +0.122 & 0.000 \\
+$\text{NCL}_1$ & +6.033 & 0.000 & +0.383 & +3.487 & +25.923 & 0.000 & +0.859 & +10.215 & +33.460 & 0.000 & +1.430 & +4.723 & +12.826 & 0.000 & +0.641 & +0.070 & +2.506 \\
+$\text{NCL}_2$ & +3.917 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.951 & 0.000 & +1.212 & +2.445 \\
+$\text{NCL}_3$ & +4.328 & +22.259 & +7.252 & 0.000 & +0.740 & +23.344 & +5.600 & 0.000 & -2.744 & +2.331 & +0.781 & 0.000 & +3.051 & +3.784 & +0.803 & 0.000 & +2.044 \\
+$\text{NCL}_4$ & +15.695 & +14.977 & +17.662 & +13.227 & 0.000 & +94.151 & +66.450 & +35.025 & 0.000 & +6.612 & +2.396 & -0.258 & 0.000 & +0.612 & +0.141 & +0.122 & 0.000 \\
+$\text{NCL}_1^*$ & +1.520 & 0.000 & +0.383 & +3.487 & 0.000 & 0.000 & +0.859 & +10.215 & 0.000 & 0.000 & +1.430 & +4.723 & 0.000 & 0.000 & +0.641 & +0.070 & +2.506 \\
+$\text{NCL}_2^*$ & +1.055 & +1.103 & 0.000 & +0.811 & 0.000 & +0.431 & 0.000 & +7.146 & 0.000 & +2.071 & 0.000 & +0.712 & 0.000 & +0.951 & 0.000 & +1.212 & +2.445 \\
+$\text{NCL}_3^*$ & +4.262 & +22.259 & +7.252 & 0.000 & 0.000 & +23.344 & +5.600 & 0.000 & 0.000 & +2.331 & +0.781 & 0.000 & 0.000 & +3.784 & +0.803 & 0.000 & +2.044 \\
+\bottomrule
+\end{tabular}
+\end{table}
