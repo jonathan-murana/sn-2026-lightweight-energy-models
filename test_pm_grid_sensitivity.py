@@ -54,9 +54,8 @@ class PMGridSensitivityTests(unittest.TestCase):
             self.assertEqual(
                 model.intercept_, changed_grid['models'][zone].intercept_
             )
-        self.assertNotAlmostEqual(
-            first_grid['average_rmse'], changed_grid['average_rmse']
-        )
+        for metric in sensitivity.METRIC_COLUMNS:
+            self.assertNotAlmostEqual(first_grid[metric], changed_grid[metric])
 
     def test_four_by_four_matches_existing_pm_on_the_same_training_rows(self):
         for node in sensitivity.NODES:
@@ -70,20 +69,30 @@ class PMGridSensitivityTests(unittest.TestCase):
                     data.loc[prepared['test'].index], fitted
                 )
                 expected = []
+                expected_residuals = []
+                counts = []
                 for zone, model in fitted['models'].items():
                     local = test[test['zone'] == zone]
                     prediction = model.predict(local[['L', 'cycles']])
+                    residuals = prediction - local['real'].to_numpy()
+                    expected_residuals.extend(residuals)
+                    counts.append(len(local))
                     expected.append(
                         float(np.sqrt(np.mean(
-                            (prediction - local['real'].to_numpy()) ** 2
+                            residuals ** 2
                         )) * 100)
                     )
                 evaluated = sensitivity.evaluate_pm_grid(prepared, 4)
                 np.testing.assert_allclose(
-                    evaluated['cells']['rmse'], expected, rtol=0, atol=1e-10
+                    evaluated['cells']['nrmse'], expected, rtol=0, atol=1e-10
                 )
                 self.assertAlmostEqual(
-                    evaluated['average_rmse'], np.mean(expected), places=10
+                    evaluated['global_NRMSE'],
+                    100 * np.sqrt(np.mean(np.square(expected_residuals))), places=10
+                )
+                self.assertAlmostEqual(
+                    evaluated['weighted_mean_NRMSE'], np.average(expected, weights=counts),
+                    places=10,
                 )
 
     def test_empty_cells_are_not_zero_errors_and_unsupported_test_cells_are_unavailable(self):
@@ -98,11 +107,12 @@ class PMGridSensitivityTests(unittest.TestCase):
             ),
         }
         evaluated = sensitivity.evaluate_pm_grid(prepared, 2)
-        self.assertAlmostEqual(evaluated['average_rmse'], 7.5, places=10)
+        self.assertAlmostEqual(evaluated['global_NRMSE'], np.sqrt(62.5), places=10)
+        self.assertAlmostEqual(evaluated['weighted_mean_NRMSE'], 7.5, places=10)
         self.assertEqual(evaluated['coverage']['evaluated_cells'], 2)
         self.assertTrue(
             evaluated['cells'].loc[
-                evaluated['cells']['status'] == 'no_test_samples', 'rmse'
+                evaluated['cells']['status'] == 'no_test_samples', 'nrmse'
             ].isna().all()
         )
         missing_model = dict(prepared, test=pd.concat([
@@ -110,11 +120,13 @@ class PMGridSensitivityTests(unittest.TestCase):
             pd.DataFrame({'L': [0.15], 'cycles': [0.85], 'real': [0.5]}, index=[12]),
         ]))
         unsupported = sensitivity.evaluate_pm_grid(missing_model, 2)
-        self.assertTrue(np.isnan(unsupported['average_rmse']))
+        for metric in sensitivity.METRIC_COLUMNS:
+            self.assertTrue(np.isnan(unsupported[metric]))
         self.assertEqual(unsupported['coverage']['unsupported_test_samples'], 1)
         singleton = dict(prepared, training=prepared['training'].drop(index=3))
         unsupported = sensitivity.evaluate_pm_grid(singleton, 2)
-        self.assertTrue(np.isnan(unsupported['average_rmse']))
+        for metric in sensitivity.METRIC_COLUMNS:
+            self.assertTrue(np.isnan(unsupported[metric]))
         self.assertEqual(unsupported['coverage']['unsupported_test_cells'], 1)
 
     def test_cell_edges_and_out_of_range_values_follow_the_pm_convention(self):

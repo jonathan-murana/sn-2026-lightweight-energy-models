@@ -19,9 +19,14 @@
   "regression_fit_partition": "training",
   "evaluation_partition": "test",
   "minimum_training_samples_per_cell": 2,
-  "metric": "100 * mean of RMSE over occupied test cells, normalized with training energy range",
-  "unsupported_test_cell_policy": "Mark node mean unavailable; never drop test samples that lack a local model",
-  "empty_test_cell_policy": "Exclude undefined cell RMSE; never replace it with zero",
+  "metrics": {
+    "global_NRMSE": "100 * sqrt(mean of squared normalized residuals over all individual evaluation observations)",
+    "weighted_mean_NRMSE": "Mean of cell NRMSE values weighted by evaluation observation counts in each cell"
+  },
+  "normalization": "Training energy range; NRMSE values multiplied by 100",
+  "weighting_counts_partition": "test",
+  "unsupported_test_cell_policy": "Mark both node metrics unavailable; never drop test samples that lack a local model",
+  "empty_test_cell_policy": "Cells without test samples have zero weight; leave their undefined cell NRMSE empty",
   "cross_node_mean": "Unweighted mean, available only when all requested nodes are available",
   "grid": "Equally spaced bins in training-normalized L and cycles; cell = grid_size * L_bin + cycles_bin",
   "out_of_training_range": "Assign to outer cell without clipping features or energy",

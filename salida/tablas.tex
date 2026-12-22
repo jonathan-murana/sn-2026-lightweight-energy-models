@@ -8,24 +8,24 @@
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in CN}
+\caption{Global NRMSE, observation-weighted mean cell NRMSE, and NRMSE in each grid cell for all proposed models in CN. All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_CN}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 4.7 & 2.5 & 3.2 & 6.7 & 7.2 & 4.2 & 4.4 & 3.7 & 7.1 & 3.9 & 3.8 & 5.8 & 10.0 & 0.5 & 1.7 & 5.8 & 4.9 \\
-$\text{E}_4$ & 5.6 & 3.5 & 3.2 & 8.6 & 10.1 & 7.4 & 4.6 & 4.6 & 9.0 & 3.9 & 4.1 & 5.8 & 10.5 & 0.5 & 2.0 & 5.8 & 5.9 \\
-BN & 7.1 & 3.5 & 3.2 & 8.6 & 20.1 & 4.8 & 4.4 & 7.1 & 17.3 & 3.9 & 4.1 & 5.8 & 10.5 & 3.6 & 1.7 & 7.8 & 8.1 \\
-$\text{NCL}_1$ & 9.4 & 2.5 & 3.6 & 11.1 & 26.2 & 4.2 & 7.2 & 15.8 & 29.1 & 3.9 & 4.1 & 5.8 & 10.5 & 0.5 & 2.0 & 9.9 & 13.5 \\
-$\text{NCL}_2$ & 7.5 & 3.5 & 3.2 & 8.6 & 20.1 & 4.8 & 4.4 & 7.1 & 17.3 & 4.4 & 3.8 & 7.2 & 13.9 & 3.6 & 1.7 & 7.8 & 8.1 \\
-$\text{NCL}_3$ & 9.5 & 26.0 & 9.9 & 6.7 & 8.1 & 15.2 & 5.1 & 3.7 & 10.0 & 12.7 & 6.0 & 5.8 & 10.2 & 15.5 & 5.1 & 5.8 & 5.9 \\
-$\text{NCL}_4$ & 19.3 & 73.1 & 39.6 & 18.7 & 7.2 & 38.2 & 18.8 & 10.0 & 7.1 & 24.9 & 14.0 & 8.5 & 10.0 & 18.8 & 8.0 & 7.3 & 4.9 \\
-$\text{NCL}_1^*$ & 6.8 & 2.5 & 3.6 & 11.1 & 7.2 & 4.2 & 7.2 & 15.8 & 7.1 & 3.9 & 4.1 & 5.8 & 10.0 & 0.5 & 2.0 & 9.9 & 13.5 \\
-$\text{NCL}_2^*$ & 5.8 & 3.5 & 3.2 & 8.6 & 7.2 & 4.8 & 4.4 & 7.1 & 7.1 & 4.4 & 3.8 & 7.2 & 10.0 & 3.6 & 1.7 & 7.8 & 8.1 \\
-$\text{NCL}_3^*$ & 9.2 & 26.0 & 9.9 & 6.7 & 7.2 & 15.2 & 5.1 & 3.7 & 7.1 & 12.7 & 6.0 & 5.8 & 10.0 & 15.5 & 5.1 & 5.8 & 5.9 \\
+PM & 5.3 & 4.8 & 2.5 & 3.2 & 6.7 & 7.2 & 4.2 & 4.4 & 3.7 & 7.1 & 3.9 & 3.8 & 5.8 & 10.0 & 0.5 & 1.7 & 5.8 & 4.9 \\
+$\text{E}_4$ & 6.4 & 5.8 & 3.5 & 3.2 & 8.6 & 10.1 & 7.4 & 4.6 & 4.6 & 9.0 & 3.9 & 4.1 & 5.8 & 10.5 & 0.5 & 2.0 & 5.8 & 5.9 \\
+BN & 9.1 & 7.3 & 3.5 & 3.2 & 8.6 & 20.1 & 4.8 & 4.4 & 7.1 & 17.3 & 3.9 & 4.1 & 5.8 & 10.5 & 3.6 & 1.7 & 7.8 & 8.1 \\
+$\text{NCL}_1$ & 12.1 & 9.0 & 2.5 & 3.6 & 11.1 & 26.2 & 4.2 & 7.2 & 15.8 & 29.1 & 3.9 & 4.1 & 5.8 & 10.5 & 0.5 & 2.0 & 9.9 & 13.5 \\
+$\text{NCL}_2$ & 9.4 & 7.6 & 3.5 & 3.2 & 8.6 & 20.1 & 4.8 & 4.4 & 7.1 & 17.3 & 4.4 & 3.8 & 7.2 & 13.9 & 3.6 & 1.7 & 7.8 & 8.1 \\
+$\text{NCL}_3$ & 12.6 & 10.7 & 26.0 & 9.9 & 6.7 & 8.1 & 15.2 & 5.1 & 3.7 & 10.0 & 12.7 & 6.0 & 5.8 & 10.2 & 15.5 & 5.1 & 5.8 & 5.9 \\
+$\text{NCL}_4$ & 33.6 & 25.4 & 73.1 & 39.6 & 18.7 & 7.2 & 38.2 & 18.8 & 10.0 & 7.1 & 24.9 & 14.0 & 8.5 & 10.0 & 18.8 & 8.0 & 7.3 & 4.9 \\
+$\text{NCL}_1^*$ & 7.2 & 6.3 & 2.5 & 3.6 & 11.1 & 7.2 & 4.2 & 7.2 & 15.8 & 7.1 & 3.9 & 4.1 & 5.8 & 10.0 & 0.5 & 2.0 & 9.9 & 13.5 \\
+$\text{NCL}_2^*$ & 6.1 & 5.7 & 3.5 & 3.2 & 8.6 & 7.2 & 4.8 & 4.4 & 7.1 & 7.1 & 4.4 & 3.8 & 7.2 & 10.0 & 3.6 & 1.7 & 7.8 & 8.1 \\
+$\text{NCL}_3^*$ & 12.5 & 10.5 & 26.0 & 9.9 & 6.7 & 7.2 & 15.2 & 5.1 & 3.7 & 7.1 & 12.7 & 6.0 & 5.8 & 10.0 & 15.5 & 5.1 & 5.8 & 5.9 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -37,24 +37,24 @@ $\text{NCL}_3^*$ & 9.2 & 26.0 & 9.9 & 6.7 & 7.2 & 15.2 & 5.1 & 3.7 & 7.1 & 12.7 
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in CN (60/20/20 training/test/validation)}
+\caption{Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in CN (60/20/20 training/test/validation). All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_CN_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 4.6 & 2.7 & 3.7 & 6.6 & 7.2 & 3.8 & 4.0 & 3.6 & 6.8 & 3.5 & 4.3 & 5.6 & 8.7 & 1.0 & 1.5 & 4.8 & 5.8 \\
-$\text{E}_4$ & 5.8 & 3.0 & 3.7 & 6.6 & 8.2 & 8.7 & 5.2 & 4.0 & 9.5 & 3.5 & 4.6 & 5.8 & 9.5 & 3.1 & 1.5 & 6.2 & 9.4 \\
-BN & 6.9 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.5 & 4.6 & 5.8 & 9.5 & 3.4 & 1.5 & 6.2 & 9.4 \\
-$\text{NCL}_1$ & 9.3 & 2.7 & 4.5 & 12.2 & 26.0 & 3.8 & 6.6 & 14.6 & 26.3 & 3.5 & 4.6 & 5.8 & 9.5 & 1.0 & 1.7 & 9.9 & 16.7 \\
-$\text{NCL}_2$ & 7.1 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.4 & 4.3 & 6.8 & 11.3 & 3.4 & 1.5 & 6.2 & 9.4 \\
-$\text{NCL}_3$ & 9.4 & 25.0 & 9.1 & 6.6 & 8.2 & 14.8 & 6.6 & 3.6 & 9.5 & 11.3 & 5.9 & 5.6 & 9.4 & 17.2 & 5.8 & 4.8 & 7.2 \\
-$\text{NCL}_4$ & 18.1 & 73.9 & 38.9 & 17.3 & 7.2 & 40.9 & 24.4 & 10.4 & 6.8 & 11.4 & 6.8 & 6.4 & 8.7 & 17.7 & 7.4 & 5.8 & 5.8 \\
-$\text{NCL}_1^*$ & 6.9 & 2.7 & 4.5 & 12.2 & 7.2 & 3.8 & 6.6 & 14.6 & 6.8 & 3.5 & 4.6 & 5.8 & 8.7 & 1.0 & 1.7 & 9.9 & 16.7 \\
-$\text{NCL}_2^*$ & 5.6 & 3.0 & 3.7 & 9.1 & 7.2 & 5.1 & 4.0 & 6.5 & 6.8 & 3.4 & 4.3 & 6.8 & 8.7 & 3.4 & 1.5 & 6.2 & 9.4 \\
-$\text{NCL}_3^*$ & 9.1 & 25.0 & 9.1 & 6.6 & 7.2 & 14.8 & 6.6 & 3.6 & 6.8 & 11.3 & 5.9 & 5.6 & 8.7 & 17.2 & 5.8 & 4.8 & 7.2 \\
+PM & 5.0 & 4.7 & 2.7 & 3.7 & 6.6 & 7.2 & 3.8 & 4.0 & 3.6 & 6.8 & 3.5 & 4.3 & 5.6 & 8.7 & 1.0 & 1.5 & 4.8 & 5.8 \\
+$\text{E}_4$ & 6.0 & 5.5 & 3.0 & 3.7 & 6.6 & 8.2 & 8.7 & 5.2 & 4.0 & 9.5 & 3.5 & 4.6 & 5.8 & 9.5 & 3.1 & 1.5 & 6.2 & 9.4 \\
+BN & 8.6 & 7.0 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.5 & 4.6 & 5.8 & 9.5 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_1$ & 12.0 & 9.2 & 2.7 & 4.5 & 12.2 & 26.0 & 3.8 & 6.6 & 14.6 & 26.3 & 3.5 & 4.6 & 5.8 & 9.5 & 1.0 & 1.7 & 9.9 & 16.7 \\
+$\text{NCL}_2$ & 8.7 & 7.1 & 3.0 & 3.7 & 9.1 & 19.4 & 5.1 & 4.0 & 6.5 & 15.7 & 3.4 & 4.3 & 6.8 & 11.3 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_3$ & 12.6 & 10.7 & 25.0 & 9.1 & 6.6 & 8.2 & 14.8 & 6.6 & 3.6 & 9.5 & 11.3 & 5.9 & 5.6 & 9.4 & 17.2 & 5.8 & 4.8 & 7.2 \\
+$\text{NCL}_4$ & 34.6 & 24.6 & 73.9 & 38.9 & 17.3 & 7.2 & 40.9 & 24.4 & 10.4 & 6.8 & 11.4 & 6.8 & 6.4 & 8.7 & 17.7 & 7.4 & 5.8 & 5.8 \\
+$\text{NCL}_1^*$ & 7.9 & 6.7 & 2.7 & 4.5 & 12.2 & 7.2 & 3.8 & 6.6 & 14.6 & 6.8 & 3.5 & 4.6 & 5.8 & 8.7 & 1.0 & 1.7 & 9.9 & 16.7 \\
+$\text{NCL}_2^*$ & 6.0 & 5.5 & 3.0 & 3.7 & 9.1 & 7.2 & 5.1 & 4.0 & 6.5 & 6.8 & 3.4 & 4.3 & 6.8 & 8.7 & 3.4 & 1.5 & 6.2 & 9.4 \\
+$\text{NCL}_3^*$ & 12.5 & 10.5 & 25.0 & 9.1 & 6.6 & 7.2 & 14.8 & 6.6 & 3.6 & 6.8 & 11.3 & 5.9 & 5.6 & 8.7 & 17.2 & 5.8 & 4.8 & 7.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -66,24 +66,24 @@ $\text{NCL}_3^*$ & 9.1 & 25.0 & 9.1 & 6.6 & 7.2 & 14.8 & 6.6 & 3.6 & 6.8 & 11.3 
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in ESB (60/20/20 training/test/validation)}
+\caption{Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in ESB (60/20/20 training/test/validation). All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_ESB_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 4.3 & 3.1 & 4.0 & 7.4 & 4.1 & 2.9 & 7.8 & 8.9 & 4.8 & 3.5 & 4.5 & 5.6 & 5.3 & 1.2 & 1.9 & 2.2 & 1.6 \\
-$\text{E}_4$ & 5.2 & 4.2 & 4.0 & 8.2 & 4.1 & 2.9 & 8.7 & 11.1 & 6.1 & 5.1 & 5.2 & 5.4 & 10.8 & 1.8 & 2.0 & 2.3 & 1.6 \\
-BN & 8.0 & 4.2 & 4.0 & 8.2 & 20.2 & 3.4 & 7.8 & 16.1 & 32.8 & 5.6 & 4.5 & 6.3 & 6.9 & 1.8 & 2.0 & 2.3 & 1.6 \\
-$\text{NCL}_1$ & 10.3 & 3.1 & 4.4 & 10.8 & 30.0 & 2.9 & 8.7 & 19.1 & 38.2 & 3.5 & 6.0 & 10.4 & 18.1 & 1.2 & 2.5 & 2.3 & 4.1 \\
-$\text{NCL}_2$ & 8.2 & 4.2 & 4.0 & 8.2 & 20.2 & 3.4 & 7.8 & 16.1 & 32.8 & 5.6 & 4.5 & 6.3 & 6.9 & 2.2 & 1.9 & 3.4 & 4.1 \\
-$\text{NCL}_3$ & 8.6 & 25.4 & 11.3 & 7.4 & 4.8 & 26.3 & 13.4 & 8.9 & 2.0 & 5.8 & 5.3 & 5.6 & 8.3 & 5.0 & 2.7 & 2.2 & 3.7 \\
-$\text{NCL}_4$ & 20.0 & 18.1 & 21.7 & 20.6 & 4.1 & 97.1 & 74.3 & 43.9 & 4.8 & 10.1 & 6.9 & 5.4 & 5.3 & 1.8 & 2.0 & 2.3 & 1.6 \\
-$\text{NCL}_1^*$ & 5.8 & 3.1 & 4.4 & 10.8 & 4.1 & 2.9 & 8.7 & 19.1 & 4.8 & 3.5 & 6.0 & 10.4 & 5.3 & 1.2 & 2.5 & 2.3 & 4.1 \\
-$\text{NCL}_2^*$ & 5.4 & 4.2 & 4.0 & 8.2 & 4.1 & 3.4 & 7.8 & 16.1 & 4.8 & 5.6 & 4.5 & 6.3 & 5.3 & 2.2 & 1.9 & 3.4 & 4.1 \\
-$\text{NCL}_3^*$ & 8.6 & 25.4 & 11.3 & 7.4 & 4.1 & 26.3 & 13.4 & 8.9 & 4.8 & 5.8 & 5.3 & 5.6 & 5.3 & 5.0 & 2.7 & 2.2 & 3.7 \\
+PM & 4.8 & 4.3 & 3.1 & 4.0 & 7.4 & 4.1 & 2.9 & 7.8 & 8.9 & 4.8 & 3.5 & 4.5 & 5.6 & 5.3 & 1.2 & 1.9 & 2.2 & 1.6 \\
+$\text{E}_4$ & 5.6 & 5.1 & 4.2 & 4.0 & 8.2 & 4.1 & 2.9 & 8.7 & 11.1 & 6.1 & 5.1 & 5.2 & 5.4 & 10.8 & 1.8 & 2.0 & 2.3 & 1.6 \\
+BN & 7.0 & 5.7 & 4.2 & 4.0 & 8.2 & 20.2 & 3.4 & 7.8 & 16.1 & 32.8 & 5.6 & 4.5 & 6.3 & 6.9 & 1.8 & 2.0 & 2.3 & 1.6 \\
+$\text{NCL}_1$ & 9.1 & 6.8 & 3.1 & 4.4 & 10.8 & 30.0 & 2.9 & 8.7 & 19.1 & 38.2 & 3.5 & 6.0 & 10.4 & 18.1 & 1.2 & 2.5 & 2.3 & 4.1 \\
+$\text{NCL}_2$ & 7.0 & 5.8 & 4.2 & 4.0 & 8.2 & 20.2 & 3.4 & 7.8 & 16.1 & 32.8 & 5.6 & 4.5 & 6.3 & 6.9 & 2.2 & 1.9 & 3.4 & 4.1 \\
+$\text{NCL}_3$ & 12.9 & 10.1 & 25.4 & 11.3 & 7.4 & 4.8 & 26.3 & 13.4 & 8.9 & 2.0 & 5.8 & 5.3 & 5.6 & 8.3 & 5.0 & 2.7 & 2.2 & 3.7 \\
+$\text{NCL}_4$ & 24.6 & 16.6 & 18.1 & 21.7 & 20.6 & 4.1 & 97.1 & 74.3 & 43.9 & 4.8 & 10.1 & 6.9 & 5.4 & 5.3 & 1.8 & 2.0 & 2.3 & 1.6 \\
+$\text{NCL}_1^*$ & 7.1 & 5.8 & 3.1 & 4.4 & 10.8 & 4.1 & 2.9 & 8.7 & 19.1 & 4.8 & 3.5 & 6.0 & 10.4 & 5.3 & 1.2 & 2.5 & 2.3 & 4.1 \\
+$\text{NCL}_2^*$ & 5.9 & 5.3 & 4.2 & 4.0 & 8.2 & 4.1 & 3.4 & 7.8 & 16.1 & 4.8 & 5.6 & 4.5 & 6.3 & 5.3 & 2.2 & 1.9 & 3.4 & 4.1 \\
+$\text{NCL}_3^*$ & 12.8 & 10.1 & 25.4 & 11.3 & 7.4 & 4.1 & 26.3 & 13.4 & 8.9 & 4.8 & 5.8 & 5.3 & 5.6 & 5.3 & 5.0 & 2.7 & 2.2 & 3.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -95,24 +95,24 @@ $\text{NCL}_3^*$ & 8.6 & 25.4 & 11.3 & 7.4 & 4.1 & 26.3 & 13.4 & 8.9 & 4.8 & 5.8
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in DAM (60/20/20 training/test/validation)}
+\caption{Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in DAM (60/20/20 training/test/validation). All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_DAM_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 6.7 & 3.7 & 4.8 & 5.8 & 9.3 & 12.7 & 8.9 & 8.0 & 10.1 & 4.2 & 5.7 & 7.7 & 7.2 & 3.5 & 3.8 & 5.1 & 6.9 \\
-$\text{E}_4$ & 6.9 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.3 & 4.4 & 5.7 & 8.5 & 7.9 & 5.1 & 4.1 & 6.9 & 7.4 \\
-BN & 7.1 & 4.4 & 4.9 & 5.8 & 12.6 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
-$\text{NCL}_1$ & 8.8 & 3.7 & 5.0 & 7.0 & 16.5 & 12.7 & 11.4 & 13.5 & 18.5 & 4.2 & 5.8 & 9.4 & 8.7 & 3.5 & 3.8 & 6.8 & 10.1 \\
-$\text{NCL}_2$ & 7.2 & 3.5 & 4.8 & 6.2 & 14.7 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
-$\text{NCL}_3$ & 7.3 & 4.4 & 4.9 & 5.8 & 12.6 & 12.3 & 9.0 & 8.0 & 10.5 & 6.1 & 6.2 & 7.7 & 7.3 & 5.7 & 4.0 & 5.1 & 6.6 \\
-$\text{NCL}_4$ & 16.9 & 68.8 & 41.2 & 17.2 & 9.3 & 21.9 & 13.8 & 9.4 & 10.1 & 16.7 & 12.5 & 10.2 & 7.2 & 9.7 & 8.5 & 6.7 & 6.9 \\
-$\text{NCL}_1^*$ & 7.7 & 3.7 & 5.0 & 7.0 & 9.3 & 12.7 & 11.4 & 13.5 & 10.1 & 4.2 & 5.8 & 9.4 & 7.2 & 3.5 & 3.8 & 6.8 & 10.1 \\
-$\text{NCL}_2^*$ & 6.7 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.1 & 4.4 & 5.7 & 8.5 & 7.2 & 4.5 & 3.8 & 5.6 & 6.8 \\
-$\text{NCL}_3^*$ & 7.0 & 4.4 & 4.9 & 5.8 & 9.3 & 12.3 & 9.0 & 8.0 & 10.1 & 6.1 & 6.2 & 7.7 & 7.2 & 5.7 & 4.0 & 5.1 & 6.6 \\
+PM & 6.4 & 6.0 & 3.7 & 4.8 & 5.8 & 9.3 & 12.7 & 8.9 & 8.0 & 10.1 & 4.2 & 5.7 & 7.7 & 7.2 & 3.5 & 3.8 & 5.1 & 6.9 \\
+$\text{E}_4$ & 6.6 & 6.2 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.3 & 4.4 & 5.7 & 8.5 & 7.9 & 5.1 & 4.1 & 6.9 & 7.4 \\
+BN & 6.9 & 6.4 & 4.4 & 4.9 & 5.8 & 12.6 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_1$ & 8.6 & 7.6 & 3.7 & 5.0 & 7.0 & 16.5 & 12.7 & 11.4 & 13.5 & 18.5 & 4.2 & 5.8 & 9.4 & 8.7 & 3.5 & 3.8 & 6.8 & 10.1 \\
+$\text{NCL}_2$ & 7.2 & 6.5 & 3.5 & 4.8 & 6.2 & 14.7 & 9.6 & 8.9 & 8.5 & 11.2 & 4.4 & 5.7 & 8.5 & 7.9 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_3$ & 7.1 & 6.6 & 4.4 & 4.9 & 5.8 & 12.6 & 12.3 & 9.0 & 8.0 & 10.5 & 6.1 & 6.2 & 7.7 & 7.3 & 5.7 & 4.0 & 5.1 & 6.6 \\
+$\text{NCL}_4$ & 31.3 & 23.2 & 68.8 & 41.2 & 17.2 & 9.3 & 21.9 & 13.8 & 9.4 & 10.1 & 16.7 & 12.5 & 10.2 & 7.2 & 9.7 & 8.5 & 6.7 & 6.9 \\
+$\text{NCL}_1^*$ & 7.4 & 6.8 & 3.7 & 5.0 & 7.0 & 9.3 & 12.7 & 11.4 & 13.5 & 10.1 & 4.2 & 5.8 & 9.4 & 7.2 & 3.5 & 3.8 & 6.8 & 10.1 \\
+$\text{NCL}_2^*$ & 6.4 & 6.0 & 3.5 & 4.8 & 6.2 & 9.3 & 9.6 & 8.9 & 8.5 & 10.1 & 4.4 & 5.7 & 8.5 & 7.2 & 4.5 & 3.8 & 5.6 & 6.8 \\
+$\text{NCL}_3^*$ & 6.6 & 6.3 & 4.4 & 4.9 & 5.8 & 9.3 & 12.3 & 9.0 & 8.0 & 10.1 & 6.1 & 6.2 & 7.7 & 7.2 & 5.7 & 4.0 & 5.1 & 6.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -124,24 +124,24 @@ $\text{NCL}_3^*$ & 7.0 & 4.4 & 4.9 & 5.8 & 9.3 & 12.3 & 9.0 & 8.0 & 10.1 & 6.1 &
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in SKN (60/20/20 training/test/validation)}
+\caption{Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in SKN (60/20/20 training/test/validation). All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_SKN_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 7.1 & 4.6 & 6.1 & 9.0 & 13.0 & 7.1 & 5.7 & 9.0 & 14.5 & 4.3 & 5.3 & 7.4 & 9.3 & 1.3 & 3.4 & 5.9 & 7.2 \\
-$\text{E}_4$ & 7.4 & 4.9 & 6.1 & 9.6 & 13.9 & 6.9 & 5.7 & 9.4 & 14.8 & 4.3 & 5.5 & 7.9 & 10.2 & 2.0 & 3.3 & 5.9 & 8.8 \\
-BN & 7.8 & 4.9 & 6.1 & 9.6 & 18.8 & 6.9 & 5.7 & 9.4 & 14.8 & 4.3 & 5.5 & 7.9 & 10.2 & 2.0 & 3.3 & 5.9 & 8.8 \\
-$\text{NCL}_1$ & 8.0 & 4.6 & 6.1 & 10.8 & 22.4 & 7.1 & 4.7 & 9.7 & 15.4 & 4.3 & 5.5 & 7.9 & 10.2 & 1.3 & 3.4 & 6.9 & 7.2 \\
-$\text{NCL}_2$ & 8.7 & 4.9 & 6.1 & 9.6 & 18.8 & 6.9 & 5.7 & 9.4 & 14.8 & 4.7 & 5.3 & 8.9 & 12.6 & 4.6 & 3.4 & 7.4 & 15.8 \\
-$\text{NCL}_3$ & 8.0 & 11.3 & 7.3 & 9.0 & 14.1 & 9.6 & 5.5 & 9.0 & 14.1 & 6.1 & 5.6 & 7.4 & 9.7 & 2.0 & 3.3 & 5.9 & 8.8 \\
-$\text{NCL}_4$ & 13.3 & 44.5 & 24.4 & 11.3 & 13.0 & 13.6 & 9.9 & 9.7 & 14.5 & 9.0 & 8.8 & 8.0 & 9.3 & 12.5 & 9.2 & 8.5 & 7.2 \\
-$\text{NCL}_1^*$ & 7.3 & 4.6 & 6.1 & 10.8 & 13.0 & 7.1 & 4.7 & 9.7 & 14.5 & 4.3 & 5.5 & 7.9 & 9.3 & 1.3 & 3.4 & 6.9 & 7.2 \\
-$\text{NCL}_2^*$ & 8.1 & 4.9 & 6.1 & 9.6 & 13.0 & 6.9 & 5.7 & 9.4 & 14.5 & 4.7 & 5.3 & 8.9 & 9.3 & 4.6 & 3.4 & 7.4 & 15.8 \\
-$\text{NCL}_3^*$ & 8.0 & 11.3 & 7.3 & 9.0 & 13.0 & 9.6 & 5.5 & 9.0 & 14.5 & 6.1 & 5.6 & 7.4 & 9.3 & 2.0 & 3.3 & 5.9 & 8.8 \\
+PM & 7.7 & 7.2 & 4.6 & 6.1 & 9.0 & 13.0 & 7.1 & 5.7 & 9.0 & 14.5 & 4.3 & 5.3 & 7.4 & 9.3 & 1.3 & 3.4 & 5.9 & 7.2 \\
+$\text{E}_4$ & 8.2 & 7.6 & 4.9 & 6.1 & 9.6 & 13.9 & 6.9 & 5.7 & 9.4 & 14.8 & 4.3 & 5.5 & 7.9 & 10.2 & 2.0 & 3.3 & 5.9 & 8.8 \\
+BN & 8.9 & 8.0 & 4.9 & 6.1 & 9.6 & 18.8 & 6.9 & 5.7 & 9.4 & 14.8 & 4.3 & 5.5 & 7.9 & 10.2 & 2.0 & 3.3 & 5.9 & 8.8 \\
+$\text{NCL}_1$ & 9.8 & 8.4 & 4.6 & 6.1 & 10.8 & 22.4 & 7.1 & 4.7 & 9.7 & 15.4 & 4.3 & 5.5 & 7.9 & 10.2 & 1.3 & 3.4 & 6.9 & 7.2 \\
+$\text{NCL}_2$ & 9.6 & 8.6 & 4.9 & 6.1 & 9.6 & 18.8 & 6.9 & 5.7 & 9.4 & 14.8 & 4.7 & 5.3 & 8.9 & 12.6 & 4.6 & 3.4 & 7.4 & 15.8 \\
+$\text{NCL}_3$ & 9.2 & 8.7 & 11.3 & 7.3 & 9.0 & 14.1 & 9.6 & 5.5 & 9.0 & 14.1 & 6.1 & 5.6 & 7.4 & 9.7 & 2.0 & 3.3 & 5.9 & 8.8 \\
+$\text{NCL}_4$ & 20.4 & 16.3 & 44.5 & 24.4 & 11.3 & 13.0 & 13.6 & 9.9 & 9.7 & 14.5 & 9.0 & 8.8 & 8.0 & 9.3 & 12.5 & 9.2 & 8.5 & 7.2 \\
+$\text{NCL}_1^*$ & 8.1 & 7.5 & 4.6 & 6.1 & 10.8 & 13.0 & 7.1 & 4.7 & 9.7 & 14.5 & 4.3 & 5.5 & 7.9 & 9.3 & 1.3 & 3.4 & 6.9 & 7.2 \\
+$\text{NCL}_2^*$ & 8.5 & 7.9 & 4.9 & 6.1 & 9.6 & 13.0 & 6.9 & 5.7 & 9.4 & 14.5 & 4.7 & 5.3 & 8.9 & 9.3 & 4.6 & 3.4 & 7.4 & 15.8 \\
+$\text{NCL}_3^*$ & 9.0 & 8.6 & 11.3 & 7.3 & 9.0 & 13.0 & 9.6 & 5.5 & 9.0 & 14.5 & 6.1 & 5.6 & 7.4 & 9.3 & 2.0 & 3.3 & 5.9 & 8.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,24 +153,24 @@ $\text{NCL}_3^*$ & 8.0 & 11.3 & 7.3 & 9.0 & 13.0 & 9.6 & 5.5 & 9.0 & 14.5 & 6.1 
 \setlength{\tabcolsep}{2.5pt}
 %\setlength{\abovecaptionskip}{1pt}
 %\setlength{\belowcaptionskip}{1pt}
-\caption{Error in each grid cell and global error for all proposed models trained on SKN and tested on DAM}
+\caption{Global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE for all proposed models trained on SKN and tested on DAM. All NRMSE values are multiplied by 100. $\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; $\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts. $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.}
 \label{tab:resumen_SKN_DAM}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} & \multicolumn{16}{c}{RMSE for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\mathrm{NRMSE}_{\mathrm{global}}$} & \multirow{2}{*}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} & \multicolumn{16}{c}{NRMSE for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 9.8 & 4.7 & 7.1 & 12.5 & 18.9 & 14.0 & 12.1 & 11.2 & 10.8 & 12.6 & 12.8 & 11.0 & 10.5 & 3.1 & 3.6 & 5.7 & 6.1 \\
-$\text{E}_4$ & 9.7 & 5.8 & 5.1 & 11.2 & 18.9 & 14.0 & 11.7 & 10.6 & 10.8 & 13.3 & 12.8 & 11.2 & 12.0 & 3.1 & 3.2 & 5.1 & 6.3 \\
-BN & 8.9 & 4.9 & 7.1 & 10.4 & 10.2 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.6 & 3.1 & 3.2 & 5.1 & 6.3 \\
-$\text{NCL}_1$ & 8.7 & 4.7 & 6.5 & 8.1 & 10.6 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.6 & 3.1 & 3.2 & 5.1 & 6.3 \\
-$\text{NCL}_2$ & 10.1 & 4.9 & 7.1 & 10.4 & 10.2 & 12.4 & 12.1 & 14.2 & 16.4 & 13.3 & 12.8 & 11.2 & 12.0 & 3.8 & 3.6 & 7.4 & 9.2 \\
-$\text{NCL}_3$ & 11.1 & 10.2 & 5.8 & 12.5 & 13.2 & 18.6 & 14.0 & 11.2 & 10.1 & 17.6 & 15.2 & 11.0 & 9.8 & 9.5 & 6.6 & 5.7 & 6.9 \\
-$\text{NCL}_4$ & 12.8 & 35.9 & 15.1 & 11.2 & 18.9 & 22.1 & 16.0 & 12.5 & 10.8 & 5.7 & 7.4 & 8.5 & 10.5 & 11.2 & 6.8 & 5.6 & 6.1 \\
-$\text{NCL}_1^*$ & 9.3 & 4.7 & 6.5 & 8.1 & 18.9 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.5 & 3.1 & 3.2 & 5.1 & 6.3 \\
-$\text{NCL}_2^*$ & 10.2 & 4.9 & 7.1 & 10.4 & 18.9 & 12.4 & 12.1 & 14.2 & 10.8 & 13.3 & 12.8 & 11.2 & 10.5 & 3.8 & 3.6 & 7.4 & 9.2 \\
-$\text{NCL}_3^*$ & 11.6 & 10.2 & 5.8 & 12.5 & 18.9 & 18.6 & 14.0 & 11.2 & 10.8 & 17.6 & 15.2 & 11.0 & 10.5 & 9.5 & 6.6 & 5.7 & 6.9 \\
+PM & 11.2 & 10.4 & 4.7 & 7.1 & 12.5 & 18.9 & 14.0 & 12.1 & 11.2 & 10.8 & 12.6 & 12.8 & 11.0 & 10.5 & 3.1 & 3.6 & 5.7 & 6.1 \\
+$\text{E}_4$ & 11.0 & 10.2 & 5.8 & 5.1 & 11.2 & 18.9 & 14.0 & 11.7 & 10.6 & 10.8 & 13.3 & 12.8 & 11.2 & 12.0 & 3.1 & 3.2 & 5.1 & 6.3 \\
+BN & 9.7 & 9.2 & 4.9 & 7.1 & 10.4 & 10.2 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.6 & 3.1 & 3.2 & 5.1 & 6.3 \\
+$\text{NCL}_1$ & 9.4 & 8.9 & 4.7 & 6.5 & 8.1 & 10.6 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.6 & 3.1 & 3.2 & 5.1 & 6.3 \\
+$\text{NCL}_2$ & 10.4 & 9.8 & 4.9 & 7.1 & 10.4 & 10.2 & 12.4 & 12.1 & 14.2 & 16.4 & 13.3 & 12.8 & 11.2 & 12.0 & 3.8 & 3.6 & 7.4 & 9.2 \\
+$\text{NCL}_3$ & 12.0 & 11.4 & 10.2 & 5.8 & 12.5 & 13.2 & 18.6 & 14.0 & 11.2 & 10.1 & 17.6 & 15.2 & 11.0 & 9.8 & 9.5 & 6.6 & 5.7 & 6.9 \\
+$\text{NCL}_4$ & 17.9 & 15.4 & 35.9 & 15.1 & 11.2 & 18.9 & 22.1 & 16.0 & 12.5 & 10.8 & 5.7 & 7.4 & 8.5 & 10.5 & 11.2 & 6.8 & 5.6 & 6.1 \\
+$\text{NCL}_1^*$ & 10.5 & 9.6 & 4.7 & 6.5 & 8.1 & 18.9 & 14.0 & 11.7 & 10.6 & 10.8 & 12.6 & 12.0 & 10.1 & 10.5 & 3.1 & 3.2 & 5.1 & 6.3 \\
+$\text{NCL}_2^*$ & 11.1 & 10.4 & 4.9 & 7.1 & 10.4 & 18.9 & 12.4 & 12.1 & 14.2 & 10.8 & 13.3 & 12.8 & 11.2 & 10.5 & 3.8 & 3.6 & 7.4 & 9.2 \\
+$\text{NCL}_3^*$ & 12.7 & 12.0 & 10.2 & 5.8 & 12.5 & 18.9 & 18.6 & 14.0 & 11.2 & 10.8 & 17.6 & 15.2 & 11.0 & 10.5 & 9.5 & 6.6 & 5.7 & 6.9 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -214,7 +214,7 @@ Total & 6000 & 6400 & 6000 & 6400 \\
 \color{blue}
 \centering
 \setlength{\tabcolsep}{1.6pt}
-\caption{$\overline{\text{RMSE}}$ for all models across all studied nodes. Columns are grouped by training node, with each group reporting results over all evaluation nodes. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.}
+\caption{Global NRMSE and observation-weighted mean cell NRMSE for all models across all studied nodes, shown in separate panels. Columns are grouped by training node. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.}
 \label{tab:rmse_global_summary}
 \begin{tabular}{lrrrrcrrrrcrrrrcrrrr}
 \toprule
@@ -222,16 +222,29 @@ Total & 6000 & 6400 & 6000 & 6400 \\
 \cmidrule(lr){2-5}\cmidrule(lr){7-10}\cmidrule(lr){12-15}\cmidrule(lr){17-20}
 Model & CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN \\
 \midrule
-PM & 4.7 & 10.8 & 8.1 & 9.7 && 13.0 & 4.2 & 14.4 & 17.1 && 8.5 & 10.5 & 6.4 & 11.7 && 8.5 & 13.5 & 9.8 & 6.4 \\
-$\text{E}_4$ & 5.6 & 11.4 & 8.2 & 9.5 && 13.1 & 4.9 & 14.2 & 17.4 && 8.6 & 11.3 & 6.7 & 11.5 && 8.5 & 14.4 & 9.7 & 6.7 \\
-BN & 7.1 & 14.3 & 8.8 & 10.3 && 12.9 & 7.0 & 13.4 & 17.1 && 9.2 & 12.0 & 7.0 & 12.2 && 8.6 & 14.3 & 8.9 & 7.0 \\
-$\text{NCL}_1$ & 9.4 & 16.7 & 10.6 & 12.5 && 14.1 & 10.3 & 12.3 & 15.6 && 9.4 & 13.0 & 7.7 & 13.6 && 8.9 & 14.7 & 8.7 & 7.2 \\
-$\text{NCL}_2$ & 7.5 & 14.9 & 8.9 & 10.1 && 13.3 & 7.3 & 14.1 & 17.8 && 10.0 & 13.1 & 7.4 & 12.2 && 9.0 & 15.9 & 10.1 & 7.4 \\
-$\text{NCL}_3$ & 9.5 & 16.0 & 13.1 & 12.8 && 15.9 & 9.1 & 18.4 & 21.2 && 9.3 & 12.6 & 7.1 & 11.6 && 8.3 & 13.5 & 11.1 & 8.2 \\
-$\text{NCL}_4$ & 19.3 & 25.3 & 22.5 & 22.0 && 25.9 & 17.7 & 22.9 & 26.3 && 17.6 & 18.2 & 14.2 & 19.7 && 14.0 & 12.9 & 12.8 & 11.9 \\
-$\text{NCL}_1^*$ & 6.8 & 12.8 & 9.3 & 11.2 && 12.3 & 5.7 & 13.4 & 15.9 && 8.3 & 11.4 & 6.9 & 12.6 && 8.6 & 13.5 & 9.3 & 6.6 \\
-$\text{NCL}_2^*$ & 5.8 & 12.0 & 8.4 & 9.9 && 13.5 & 5.2 & 15.2 & 17.7 && 8.5 & 11.1 & 6.6 & 11.7 && 8.4 & 14.2 & 10.2 & 6.9 \\
-$\text{NCL}_3^*$ & 9.2 & 15.8 & 12.8 & 12.8 && 16.8 & 8.6 & 19.2 & 21.5 && 8.5 & 11.4 & 6.8 & 11.3 && 8.6 & 13.7 & 11.6 & 8.1 \\
+\multicolumn{20}{l}{$\mathrm{NRMSE}_{\mathrm{global}}$} \\
+PM & 5.3 & 12.1 & 8.4 & 10.5 && 14.9 & 4.6 & 14.7 & 17.5 && 8.3 & 11.3 & 6.1 & 12.2 && 8.6 & 13.5 & 11.2 & 7.2 \\
+$\text{E}_4$ & 6.4 & 12.4 & 8.8 & 10.2 && 15.1 & 5.6 & 14.0 & 17.2 && 8.8 & 11.7 & 6.6 & 11.9 && 8.3 & 14.0 & 11.0 & 7.7 \\
+BN & 9.1 & 13.4 & 8.9 & 12.0 && 15.3 & 6.7 & 12.9 & 18.0 && 10.2 & 12.2 & 7.1 & 13.4 && 8.6 & 13.6 & 9.7 & 8.5 \\
+$\text{NCL}_1$ & 12.1 & 14.7 & 11.0 & 14.2 && 14.8 & 9.3 & 11.9 & 17.3 && 11.9 & 12.9 & 8.2 & 14.9 && 9.3 & 13.9 & 9.4 & 9.4 \\
+$\text{NCL}_2$ & 9.4 & 13.9 & 9.1 & 11.8 && 16.1 & 6.8 & 13.7 & 18.7 && 11.4 & 12.7 & 7.4 & 13.8 && 9.1 & 14.4 & 10.4 & 8.7 \\
+$\text{NCL}_3$ & 12.6 & 20.0 & 15.6 & 15.9 && 17.7 & 11.5 & 19.3 & 21.5 && 10.3 & 13.0 & 7.1 & 13.0 && 8.4 & 14.6 & 12.0 & 9.1 \\
+$\text{NCL}_4$ & 33.6 & 39.8 & 35.6 & 36.1 && 25.8 & 22.5 & 26.4 & 27.7 && 30.9 & 35.0 & 29.1 & 33.1 && 17.4 & 17.3 & 17.9 & 17.7 \\
+$\text{NCL}_1^*$ & 7.2 & 13.4 & 9.6 & 11.9 && 12.9 & 7.2 & 13.6 & 16.5 && 8.3 & 11.7 & 6.7 & 13.0 && 8.4 & 13.4 & 10.5 & 7.5 \\
+$\text{NCL}_2^*$ & 6.1 & 13.0 & 8.6 & 10.6 && 16.0 & 5.7 & 14.9 & 17.9 && 8.2 & 11.6 & 6.3 & 12.4 && 8.5 & 14.0 & 11.1 & 7.5 \\
+$\text{NCL}_3^*$ & 12.5 & 20.0 & 15.4 & 16.1 && 18.3 & 11.4 & 20.2 & 21.7 && 8.2 & 12.3 & 6.5 & 12.1 && 8.9 & 14.6 & 12.7 & 8.8 \\
+\midrule
+\multicolumn{20}{l}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} \\
+PM & 4.8 & 10.5 & 7.9 & 9.9 && 12.3 & 4.2 & 13.1 & 14.9 && 7.5 & 9.6 & 5.9 & 11.5 && 8.2 & 11.9 & 10.4 & 6.7 \\
+$\text{E}_4$ & 5.8 & 11.0 & 8.0 & 9.6 && 12.5 & 5.0 & 12.4 & 15.2 && 7.9 & 10.1 & 6.2 & 11.3 && 7.7 & 12.1 & 10.2 & 7.2 \\
+BN & 7.3 & 11.9 & 8.2 & 10.8 && 12.6 & 5.5 & 11.6 & 15.6 && 8.9 & 10.8 & 6.7 & 12.4 && 8.1 & 12.0 & 9.2 & 7.5 \\
+$\text{NCL}_1$ & 9.0 & 12.8 & 9.5 & 12.5 && 12.8 & 7.0 & 10.7 & 15.0 && 9.6 & 11.0 & 7.2 & 13.1 && 8.6 & 12.3 & 8.9 & 7.9 \\
+$\text{NCL}_2$ & 7.6 & 12.2 & 8.4 & 10.6 && 13.1 & 5.8 & 12.1 & 16.1 && 9.3 & 10.6 & 6.7 & 12.2 && 8.4 & 12.6 & 9.8 & 7.7 \\
+$\text{NCL}_3$ & 10.7 & 18.1 & 14.1 & 14.5 && 15.3 & 9.1 & 17.4 & 20.0 && 8.9 & 11.2 & 6.8 & 11.9 && 8.2 & 12.8 & 11.4 & 8.7 \\
+$\text{NCL}_4$ & 25.4 & 34.7 & 28.3 & 28.8 && 22.8 & 17.6 & 24.3 & 25.3 && 23.2 & 27.8 & 20.2 & 26.5 && 15.4 & 15.1 & 15.4 & 14.8 \\
+$\text{NCL}_1^*$ & 6.3 & 12.0 & 8.5 & 11.2 && 11.3 & 6.0 & 12.0 & 14.4 && 7.6 & 10.3 & 6.4 & 12.1 && 8.0 & 11.9 & 9.6 & 7.0 \\
+$\text{NCL}_2^*$ & 5.7 & 11.6 & 8.0 & 10.1 && 13.0 & 5.2 & 13.3 & 15.5 && 7.5 & 10.0 & 6.0 & 11.6 && 8.0 & 12.3 & 10.4 & 7.1 \\
+$\text{NCL}_3^*$ & 10.5 & 18.2 & 13.7 & 14.6 && 16.1 & 9.0 & 18.4 & 20.1 && 7.7 & 10.7 & 6.4 & 11.5 && 8.6 & 12.9 & 12.0 & 8.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -242,22 +255,24 @@ $\text{NCL}_3^*$ & 9.2 & 15.8 & 12.8 & 12.8 && 16.8 & 8.6 & 19.2 & 21.5 && 8.5 &
 \color{blue}
 \centering
 \setlength{\tabcolsep}{6pt}
-\caption{Differences in validation $\overline{\text{RMSE}}$ relative to PM ($\Delta=\overline{\text{RMSE}}_{\mathrm{model}}-\overline{\text{RMSE}}_{\mathrm{PM}}$). Mean is the unweighted average across nodes.}
+\caption{Differences in validation global NRMSE and observation-weighted mean cell NRMSE relative to PM ($\Delta=\mathrm{metric}_{\mathrm{model}}-\mathrm{metric}_{\mathrm{PM}}$). Mean averages each difference across nodes with equal node weights.}
 \label{tab:diferencias_PM_validation_60_20_20}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
-Model & CN & ESB & DAM & SKN & Mean \\
+ & \multicolumn{2}{c}{CN} & \multicolumn{2}{c}{ESB} & \multicolumn{2}{c}{DAM} & \multicolumn{2}{c}{SKN} & \multicolumn{2}{c}{Mean} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{w}}$ & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{w}}$ & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{w}}$ & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{w}}$ & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{w}}$ \\
 \midrule
-PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
-$\text{E}_4$ & +1.199 & +0.917 & +0.231 & +0.374 & +0.680 \\
-BN & +2.324 & +3.684 & +0.356 & +0.679 & +1.761 \\
-$\text{NCL}_1$ & +4.750 & +6.033 & +2.073 & +0.896 & +3.438 \\
-$\text{NCL}_2$ & +2.478 & +3.917 & +0.451 & +1.619 & +2.116 \\
-$\text{NCL}_3$ & +4.814 & +4.328 & +0.557 & +0.964 & +2.666 \\
-$\text{NCL}_4$ & +13.513 & +15.695 & +10.180 & +6.267 & +11.414 \\
-$\text{NCL}_1^*$ & +2.304 & +1.520 & +1.003 & +0.192 & +1.255 \\
-$\text{NCL}_2^*$ & +0.990 & +1.055 & -0.001 & +1.024 & +0.767 \\
-$\text{NCL}_3^*$ & +4.533 & +4.262 & +0.315 & +0.887 & +2.500 \\
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.940 & +0.805 & +0.772 & +0.709 & +0.157 & +0.249 & +0.440 & +0.384 & +0.577 & +0.537 \\
+BN & +3.585 & +2.305 & +2.159 & +1.353 & +0.509 & +0.446 & +1.211 & +0.787 & +1.866 & +1.223 \\
+$\text{NCL}_1$ & +6.961 & +4.520 & +4.263 & +2.463 & +2.236 & +1.603 & +2.036 & +1.190 & +3.874 & +2.444 \\
+$\text{NCL}_2$ & +3.712 & +2.424 & +2.201 & +1.459 & +0.802 & +0.533 & +1.820 & +1.387 & +2.134 & +1.451 \\
+$\text{NCL}_3$ & +7.604 & +6.014 & +8.031 & +5.791 & +0.679 & +0.616 & +1.426 & +1.514 & +4.435 & +3.484 \\
+$\text{NCL}_4$ & +29.607 & +19.972 & +19.787 & +12.279 & +24.917 & +17.179 & +12.655 & +9.163 & +21.742 & +14.648 \\
+$\text{NCL}_1^*$ & +2.884 & +2.055 & +2.259 & +1.494 & +0.992 & +0.826 & +0.399 & +0.333 & +1.633 & +1.177 \\
+$\text{NCL}_2^*$ & +0.964 & +0.836 & +1.080 & +0.912 & -0.038 & +0.047 & +0.715 & +0.700 & +0.680 & +0.624 \\
+$\text{NCL}_3^*$ & +7.469 & +5.806 & +8.006 & +5.743 & +0.223 & +0.329 & +1.267 & +1.399 & +4.241 & +3.319 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -268,24 +283,24 @@ $\text{NCL}_3^*$ & +4.533 & +4.262 & +0.315 & +0.887 & +2.500 \\
 \color{blue}
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Differences in validation RMSE relative to PM in each grid cell of CN. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.}
+\caption{Differences in validation NRMSE relative to PM in each grid cell of CN. $\Delta_{\mathrm{global}}$ and $\Delta_{\mathrm{w}}$ are differences in global NRMSE and observation-weighted mean cell NRMSE. Negative values indicate lower error.}
 \label{tab:diferencias_PM_por_celda_CN_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\Delta_{\mathrm{global}}$} & \multirow{2}{*}{$\Delta_{\mathrm{w}}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
-$\text{E}_4$ & +1.199 & +0.350 & 0.000 & 0.000 & +0.971 & +4.870 & +1.183 & +0.469 & +2.705 & 0.000 & +0.319 & +0.242 & +0.848 & +2.171 & 0.000 & +1.429 & +3.626 \\
-BN & +2.324 & +0.350 & 0.000 & +2.485 & +12.198 & +1.289 & 0.000 & +2.947 & +8.973 & 0.000 & +0.319 & +0.242 & +0.848 & +2.482 & 0.000 & +1.429 & +3.626 \\
-$\text{NCL}_1$ & +4.750 & 0.000 & +0.788 & +5.616 & +18.738 & 0.000 & +2.601 & +11.073 & +19.552 & 0.000 & +0.319 & +0.242 & +0.848 & 0.000 & +0.143 & +5.140 & +10.939 \\
-$\text{NCL}_2$ & +2.478 & +0.350 & 0.000 & +2.485 & +12.198 & +1.289 & 0.000 & +2.947 & +8.973 & -0.027 & 0.000 & +1.251 & +2.639 & +2.482 & 0.000 & +1.429 & +3.626 \\
-$\text{NCL}_3$ & +4.814 & +22.312 & +5.413 & 0.000 & +0.971 & +10.973 & +2.508 & 0.000 & +2.727 & +7.809 & +1.607 & 0.000 & +0.788 & +16.237 & +4.269 & 0.000 & +1.406 \\
-$\text{NCL}_4$ & +13.513 & +71.252 & +35.202 & +10.683 & 0.000 & +37.137 & +20.316 & +6.794 & 0.000 & +7.935 & +2.517 & +0.804 & 0.000 & +16.719 & +5.880 & +0.972 & 0.000 \\
-$\text{NCL}_1^*$ & +2.304 & 0.000 & +0.788 & +5.616 & 0.000 & 0.000 & +2.601 & +11.073 & 0.000 & 0.000 & +0.319 & +0.242 & 0.000 & 0.000 & +0.143 & +5.140 & +10.939 \\
-$\text{NCL}_2^*$ & +0.990 & +0.350 & 0.000 & +2.485 & 0.000 & +1.289 & 0.000 & +2.947 & 0.000 & -0.027 & 0.000 & +1.251 & 0.000 & +2.482 & 0.000 & +1.429 & +3.626 \\
-$\text{NCL}_3^*$ & +4.533 & +22.312 & +5.413 & 0.000 & 0.000 & +10.973 & +2.508 & 0.000 & 0.000 & +7.809 & +1.607 & 0.000 & 0.000 & +16.237 & +4.269 & 0.000 & +1.406 \\
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.940 & +0.805 & +0.350 & 0.000 & 0.000 & +0.971 & +4.870 & +1.183 & +0.469 & +2.705 & 0.000 & +0.319 & +0.242 & +0.848 & +2.171 & 0.000 & +1.429 & +3.626 \\
+BN & +3.585 & +2.305 & +0.350 & 0.000 & +2.485 & +12.198 & +1.289 & 0.000 & +2.947 & +8.973 & 0.000 & +0.319 & +0.242 & +0.848 & +2.482 & 0.000 & +1.429 & +3.626 \\
+$\text{NCL}_1$ & +6.961 & +4.520 & 0.000 & +0.788 & +5.616 & +18.738 & 0.000 & +2.601 & +11.073 & +19.552 & 0.000 & +0.319 & +0.242 & +0.848 & 0.000 & +0.143 & +5.140 & +10.939 \\
+$\text{NCL}_2$ & +3.712 & +2.424 & +0.350 & 0.000 & +2.485 & +12.198 & +1.289 & 0.000 & +2.947 & +8.973 & -0.027 & 0.000 & +1.251 & +2.639 & +2.482 & 0.000 & +1.429 & +3.626 \\
+$\text{NCL}_3$ & +7.604 & +6.014 & +22.312 & +5.413 & 0.000 & +0.971 & +10.973 & +2.508 & 0.000 & +2.727 & +7.809 & +1.607 & 0.000 & +0.788 & +16.237 & +4.269 & 0.000 & +1.406 \\
+$\text{NCL}_4$ & +29.607 & +19.972 & +71.252 & +35.202 & +10.683 & 0.000 & +37.137 & +20.316 & +6.794 & 0.000 & +7.935 & +2.517 & +0.804 & 0.000 & +16.719 & +5.880 & +0.972 & 0.000 \\
+$\text{NCL}_1^*$ & +2.884 & +2.055 & 0.000 & +0.788 & +5.616 & 0.000 & 0.000 & +2.601 & +11.073 & 0.000 & 0.000 & +0.319 & +0.242 & 0.000 & 0.000 & +0.143 & +5.140 & +10.939 \\
+$\text{NCL}_2^*$ & +0.964 & +0.836 & +0.350 & 0.000 & +2.485 & 0.000 & +1.289 & 0.000 & +2.947 & 0.000 & -0.027 & 0.000 & +1.251 & 0.000 & +2.482 & 0.000 & +1.429 & +3.626 \\
+$\text{NCL}_3^*$ & +7.469 & +5.806 & +22.312 & +5.413 & 0.000 & 0.000 & +10.973 & +2.508 & 0.000 & 0.000 & +7.809 & +1.607 & 0.000 & 0.000 & +16.237 & +4.269 & 0.000 & +1.406 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -296,24 +311,24 @@ $\text{NCL}_3^*$ & +4.533 & +22.312 & +5.413 & 0.000 & 0.000 & +10.973 & +2.508 
 \color{blue}
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Differences in validation RMSE relative to PM in each grid cell of ESB. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.}
+\caption{Differences in validation NRMSE relative to PM in each grid cell of ESB. $\Delta_{\mathrm{global}}$ and $\Delta_{\mathrm{w}}$ are differences in global NRMSE and observation-weighted mean cell NRMSE. Negative values indicate lower error.}
 \label{tab:diferencias_PM_por_celda_ESB_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\Delta_{\mathrm{global}}$} & \multirow{2}{*}{$\Delta_{\mathrm{w}}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
-$\text{E}_4$ & +0.917 & +1.103 & 0.000 & +0.811 & 0.000 & 0.000 & +0.859 & +2.180 & +1.307 & +1.622 & +0.684 & -0.234 & +5.463 & +0.612 & +0.141 & +0.122 & 0.000 \\
-BN & +3.684 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.612 & +0.141 & +0.122 & 0.000 \\
-$\text{NCL}_1$ & +6.033 & 0.000 & +0.383 & +3.487 & +25.923 & 0.000 & +0.859 & +10.215 & +33.460 & 0.000 & +1.430 & +4.723 & +12.826 & 0.000 & +0.641 & +0.070 & +2.506 \\
-$\text{NCL}_2$ & +3.917 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.951 & 0.000 & +1.212 & +2.445 \\
-$\text{NCL}_3$ & +4.328 & +22.259 & +7.252 & 0.000 & +0.740 & +23.344 & +5.600 & 0.000 & -2.744 & +2.331 & +0.781 & 0.000 & +3.051 & +3.784 & +0.803 & 0.000 & +2.044 \\
-$\text{NCL}_4$ & +15.695 & +14.977 & +17.662 & +13.227 & 0.000 & +94.151 & +66.450 & +35.025 & 0.000 & +6.612 & +2.396 & -0.258 & 0.000 & +0.612 & +0.141 & +0.122 & 0.000 \\
-$\text{NCL}_1^*$ & +1.520 & 0.000 & +0.383 & +3.487 & 0.000 & 0.000 & +0.859 & +10.215 & 0.000 & 0.000 & +1.430 & +4.723 & 0.000 & 0.000 & +0.641 & +0.070 & +2.506 \\
-$\text{NCL}_2^*$ & +1.055 & +1.103 & 0.000 & +0.811 & 0.000 & +0.431 & 0.000 & +7.146 & 0.000 & +2.071 & 0.000 & +0.712 & 0.000 & +0.951 & 0.000 & +1.212 & +2.445 \\
-$\text{NCL}_3^*$ & +4.262 & +22.259 & +7.252 & 0.000 & 0.000 & +23.344 & +5.600 & 0.000 & 0.000 & +2.331 & +0.781 & 0.000 & 0.000 & +3.784 & +0.803 & 0.000 & +2.044 \\
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.772 & +0.709 & +1.103 & 0.000 & +0.811 & 0.000 & 0.000 & +0.859 & +2.180 & +1.307 & +1.622 & +0.684 & -0.234 & +5.463 & +0.612 & +0.141 & +0.122 & 0.000 \\
+BN & +2.159 & +1.353 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.612 & +0.141 & +0.122 & 0.000 \\
+$\text{NCL}_1$ & +4.263 & +2.463 & 0.000 & +0.383 & +3.487 & +25.923 & 0.000 & +0.859 & +10.215 & +33.460 & 0.000 & +1.430 & +4.723 & +12.826 & 0.000 & +0.641 & +0.070 & +2.506 \\
+$\text{NCL}_2$ & +2.201 & +1.459 & +1.103 & 0.000 & +0.811 & +16.135 & +0.431 & 0.000 & +7.146 & +28.019 & +2.071 & 0.000 & +0.712 & +1.644 & +0.951 & 0.000 & +1.212 & +2.445 \\
+$\text{NCL}_3$ & +8.031 & +5.791 & +22.259 & +7.252 & 0.000 & +0.740 & +23.344 & +5.600 & 0.000 & -2.744 & +2.331 & +0.781 & 0.000 & +3.051 & +3.784 & +0.803 & 0.000 & +2.044 \\
+$\text{NCL}_4$ & +19.787 & +12.279 & +14.977 & +17.662 & +13.227 & 0.000 & +94.151 & +66.450 & +35.025 & 0.000 & +6.612 & +2.396 & -0.258 & 0.000 & +0.612 & +0.141 & +0.122 & 0.000 \\
+$\text{NCL}_1^*$ & +2.259 & +1.494 & 0.000 & +0.383 & +3.487 & 0.000 & 0.000 & +0.859 & +10.215 & 0.000 & 0.000 & +1.430 & +4.723 & 0.000 & 0.000 & +0.641 & +0.070 & +2.506 \\
+$\text{NCL}_2^*$ & +1.080 & +0.912 & +1.103 & 0.000 & +0.811 & 0.000 & +0.431 & 0.000 & +7.146 & 0.000 & +2.071 & 0.000 & +0.712 & 0.000 & +0.951 & 0.000 & +1.212 & +2.445 \\
+$\text{NCL}_3^*$ & +8.006 & +5.743 & +22.259 & +7.252 & 0.000 & 0.000 & +23.344 & +5.600 & 0.000 & 0.000 & +2.331 & +0.781 & 0.000 & 0.000 & +3.784 & +0.803 & 0.000 & +2.044 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -324,24 +339,24 @@ $\text{NCL}_3^*$ & +4.262 & +22.259 & +7.252 & 0.000 & 0.000 & +23.344 & +5.600 
 \color{blue}
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Differences in validation RMSE relative to PM in each grid cell of DAM. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.}
+\caption{Differences in validation NRMSE relative to PM in each grid cell of DAM. $\Delta_{\mathrm{global}}$ and $\Delta_{\mathrm{w}}$ are differences in global NRMSE and observation-weighted mean cell NRMSE. Negative values indicate lower error.}
 \label{tab:diferencias_PM_por_celda_DAM_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\Delta_{\mathrm{global}}$} & \multirow{2}{*}{$\Delta_{\mathrm{w}}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
-$\text{E}_4$ & +0.231 & -0.130 & 0.000 & +0.342 & 0.000 & -3.104 & 0.000 & +0.482 & +0.226 & +0.147 & 0.000 & +0.802 & +0.676 & +1.610 & +0.363 & +1.775 & +0.508 \\
-BN & +0.356 & +0.692 & +0.082 & 0.000 & +3.365 & -3.104 & 0.000 & +0.482 & +1.153 & +0.147 & 0.000 & +0.802 & +0.676 & +1.042 & 0.000 & +0.469 & -0.110 \\
-$\text{NCL}_1$ & +2.073 & 0.000 & +0.175 & +1.157 & +7.237 & 0.000 & +2.501 & +5.487 & +8.423 & 0.000 & +0.108 & +1.710 & +1.471 & 0.000 & +0.071 & +1.627 & +3.208 \\
-$\text{NCL}_2$ & +0.451 & -0.130 & 0.000 & +0.381 & +5.409 & -3.104 & 0.000 & +0.482 & +1.153 & +0.147 & 0.000 & +0.802 & +0.676 & +1.042 & 0.000 & +0.469 & -0.110 \\
-$\text{NCL}_3$ & +0.557 & +0.692 & +0.082 & 0.000 & +3.365 & -0.343 & +0.163 & 0.000 & +0.458 & +1.841 & +0.456 & 0.000 & +0.049 & +2.199 & +0.222 & 0.000 & -0.266 \\
-$\text{NCL}_4$ & +10.180 & +65.187 & +36.430 & +11.355 & 0.000 & +9.273 & +4.922 & +1.389 & 0.000 & +12.457 & +6.730 & +2.572 & 0.000 & +6.230 & +4.720 & +1.621 & 0.000 \\
-$\text{NCL}_1^*$ & +1.003 & 0.000 & +0.175 & +1.157 & 0.000 & 0.000 & +2.501 & +5.487 & 0.000 & 0.000 & +0.108 & +1.710 & 0.000 & 0.000 & +0.071 & +1.627 & +3.208 \\
-$\text{NCL}_2^*$ & -0.001 & -0.130 & 0.000 & +0.381 & 0.000 & -3.104 & 0.000 & +0.482 & 0.000 & +0.147 & 0.000 & +0.802 & 0.000 & +1.042 & 0.000 & +0.469 & -0.110 \\
-$\text{NCL}_3^*$ & +0.315 & +0.692 & +0.082 & 0.000 & 0.000 & -0.343 & +0.163 & 0.000 & 0.000 & +1.841 & +0.456 & 0.000 & 0.000 & +2.199 & +0.222 & 0.000 & -0.266 \\
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.157 & +0.249 & -0.130 & 0.000 & +0.342 & 0.000 & -3.104 & 0.000 & +0.482 & +0.226 & +0.147 & 0.000 & +0.802 & +0.676 & +1.610 & +0.363 & +1.775 & +0.508 \\
+BN & +0.509 & +0.446 & +0.692 & +0.082 & 0.000 & +3.365 & -3.104 & 0.000 & +0.482 & +1.153 & +0.147 & 0.000 & +0.802 & +0.676 & +1.042 & 0.000 & +0.469 & -0.110 \\
+$\text{NCL}_1$ & +2.236 & +1.603 & 0.000 & +0.175 & +1.157 & +7.237 & 0.000 & +2.501 & +5.487 & +8.423 & 0.000 & +0.108 & +1.710 & +1.471 & 0.000 & +0.071 & +1.627 & +3.208 \\
+$\text{NCL}_2$ & +0.802 & +0.533 & -0.130 & 0.000 & +0.381 & +5.409 & -3.104 & 0.000 & +0.482 & +1.153 & +0.147 & 0.000 & +0.802 & +0.676 & +1.042 & 0.000 & +0.469 & -0.110 \\
+$\text{NCL}_3$ & +0.679 & +0.616 & +0.692 & +0.082 & 0.000 & +3.365 & -0.343 & +0.163 & 0.000 & +0.458 & +1.841 & +0.456 & 0.000 & +0.049 & +2.199 & +0.222 & 0.000 & -0.266 \\
+$\text{NCL}_4$ & +24.917 & +17.179 & +65.187 & +36.430 & +11.355 & 0.000 & +9.273 & +4.922 & +1.389 & 0.000 & +12.457 & +6.730 & +2.572 & 0.000 & +6.230 & +4.720 & +1.621 & 0.000 \\
+$\text{NCL}_1^*$ & +0.992 & +0.826 & 0.000 & +0.175 & +1.157 & 0.000 & 0.000 & +2.501 & +5.487 & 0.000 & 0.000 & +0.108 & +1.710 & 0.000 & 0.000 & +0.071 & +1.627 & +3.208 \\
+$\text{NCL}_2^*$ & -0.038 & +0.047 & -0.130 & 0.000 & +0.381 & 0.000 & -3.104 & 0.000 & +0.482 & 0.000 & +0.147 & 0.000 & +0.802 & 0.000 & +1.042 & 0.000 & +0.469 & -0.110 \\
+$\text{NCL}_3^*$ & +0.223 & +0.329 & +0.692 & +0.082 & 0.000 & 0.000 & -0.343 & +0.163 & 0.000 & 0.000 & +1.841 & +0.456 & 0.000 & 0.000 & +2.199 & +0.222 & 0.000 & -0.266 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -352,24 +367,24 @@ $\text{NCL}_3^*$ & +0.315 & +0.692 & +0.082 & 0.000 & 0.000 & -0.343 & +0.163 & 
 \color{blue}
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Differences in validation RMSE relative to PM in each grid cell of SKN. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.}
+\caption{Differences in validation NRMSE relative to PM in each grid cell of SKN. $\Delta_{\mathrm{global}}$ and $\Delta_{\mathrm{w}}$ are differences in global NRMSE and observation-weighted mean cell NRMSE. Negative values indicate lower error.}
 \label{tab:diferencias_PM_por_celda_SKN_validation_60_20_20}
-\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrr}
 \toprule
-\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
-\cmidrule(lr){3-18}
- & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\multirow{2}{*}{Model} & \multirow{2}{*}{$\Delta_{\mathrm{global}}$} & \multirow{2}{*}{$\Delta_{\mathrm{w}}$} & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\
+\cmidrule(lr){4-19}
+ & & & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
 \midrule
-PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
-$\text{E}_4$ & +0.374 & +0.253 & 0.000 & +0.612 & +0.969 & -0.223 & 0.000 & +0.379 & +0.335 & 0.000 & +0.192 & +0.481 & +0.926 & +0.652 & -0.151 & 0.000 & +1.568 \\
-BN & +0.679 & +0.253 & 0.000 & +0.612 & +5.838 & -0.223 & 0.000 & +0.379 & +0.335 & 0.000 & +0.192 & +0.481 & +0.926 & +0.652 & -0.151 & 0.000 & +1.568 \\
-$\text{NCL}_1$ & +0.896 & 0.000 & -0.046 & +1.808 & +9.435 & 0.000 & -1.075 & +0.714 & +0.898 & 0.000 & +0.192 & +0.481 & +0.926 & 0.000 & +0.034 & +0.960 & +0.004 \\
-$\text{NCL}_2$ & +1.619 & +0.253 & 0.000 & +0.612 & +5.838 & -0.223 & 0.000 & +0.379 & +0.335 & +0.392 & 0.000 & +1.540 & +3.349 & +3.278 & 0.000 & +1.540 & +8.610 \\
-$\text{NCL}_3$ & +0.964 & +6.648 & +1.163 & 0.000 & +1.182 & +2.464 & -0.254 & 0.000 & -0.413 & +1.857 & +0.249 & 0.000 & +0.461 & +0.652 & -0.151 & 0.000 & +1.568 \\
-$\text{NCL}_4$ & +6.267 & +39.887 & +18.338 & +2.307 & 0.000 & +6.452 & +4.120 & +0.722 & 0.000 & +4.783 & +3.442 & +0.587 & 0.000 & +11.199 & +5.803 & +2.630 & 0.000 \\
-$\text{NCL}_1^*$ & +0.192 & 0.000 & -0.046 & +1.808 & 0.000 & 0.000 & -1.075 & +0.714 & 0.000 & 0.000 & +0.192 & +0.481 & 0.000 & 0.000 & +0.034 & +0.960 & +0.004 \\
-$\text{NCL}_2^*$ & +1.024 & +0.253 & 0.000 & +0.612 & 0.000 & -0.223 & 0.000 & +0.379 & 0.000 & +0.392 & 0.000 & +1.540 & 0.000 & +3.278 & 0.000 & +1.540 & +8.610 \\
-$\text{NCL}_3^*$ & +0.887 & +6.648 & +1.163 & 0.000 & 0.000 & +2.464 & -0.254 & 0.000 & 0.000 & +1.857 & +0.249 & 0.000 & 0.000 & +0.652 & -0.151 & 0.000 & +1.568 \\
+PM & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+$\text{E}_4$ & +0.440 & +0.384 & +0.253 & 0.000 & +0.612 & +0.969 & -0.223 & 0.000 & +0.379 & +0.335 & 0.000 & +0.192 & +0.481 & +0.926 & +0.652 & -0.151 & 0.000 & +1.568 \\
+BN & +1.211 & +0.787 & +0.253 & 0.000 & +0.612 & +5.838 & -0.223 & 0.000 & +0.379 & +0.335 & 0.000 & +0.192 & +0.481 & +0.926 & +0.652 & -0.151 & 0.000 & +1.568 \\
+$\text{NCL}_1$ & +2.036 & +1.190 & 0.000 & -0.046 & +1.808 & +9.435 & 0.000 & -1.075 & +0.714 & +0.898 & 0.000 & +0.192 & +0.481 & +0.926 & 0.000 & +0.034 & +0.960 & +0.004 \\
+$\text{NCL}_2$ & +1.820 & +1.387 & +0.253 & 0.000 & +0.612 & +5.838 & -0.223 & 0.000 & +0.379 & +0.335 & +0.392 & 0.000 & +1.540 & +3.349 & +3.278 & 0.000 & +1.540 & +8.610 \\
+$\text{NCL}_3$ & +1.426 & +1.514 & +6.648 & +1.163 & 0.000 & +1.182 & +2.464 & -0.254 & 0.000 & -0.413 & +1.857 & +0.249 & 0.000 & +0.461 & +0.652 & -0.151 & 0.000 & +1.568 \\
+$\text{NCL}_4$ & +12.655 & +9.163 & +39.887 & +18.338 & +2.307 & 0.000 & +6.452 & +4.120 & +0.722 & 0.000 & +4.783 & +3.442 & +0.587 & 0.000 & +11.199 & +5.803 & +2.630 & 0.000 \\
+$\text{NCL}_1^*$ & +0.399 & +0.333 & 0.000 & -0.046 & +1.808 & 0.000 & 0.000 & -1.075 & +0.714 & 0.000 & 0.000 & +0.192 & +0.481 & 0.000 & 0.000 & +0.034 & +0.960 & +0.004 \\
+$\text{NCL}_2^*$ & +0.715 & +0.700 & +0.253 & 0.000 & +0.612 & 0.000 & -0.223 & 0.000 & +0.379 & 0.000 & +0.392 & 0.000 & +1.540 & 0.000 & +3.278 & 0.000 & +1.540 & +8.610 \\
+$\text{NCL}_3^*$ & +1.267 & +1.399 & +6.648 & +1.163 & 0.000 & 0.000 & +2.464 & -0.254 & 0.000 & 0.000 & +1.857 & +0.249 & 0.000 & 0.000 & +0.652 & -0.151 & 0.000 & +1.568 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -397,6 +412,35 @@ $\text{NCL}_2^*$ & 2754 (45.90\%) & 2183 (34.11\%) & 2453 (40.88\%) & 2259 (35.3
 $\text{NCL}_3^*$ & 2634 (43.90\%) & 2374 (37.09\%) & 2447 (40.78\%) & 3073 (48.02\%) & 2632.00 (42.45\%) \\
 \bottomrule
 \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[h!]
+\color{blue}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.0}
+\centering
+\caption{Submodel chosen by $\text{E}_4$ in each node}
+\begin{tabular}{c cccc c cccc c cccc c cccc}
+\hline
+\\[-3mm]
+\multicolumn{20}{c}{Estimated cell grid} \\
+\cmidrule(lr){2-20}
+\multirow{1}{*}{Node} & \multicolumn{4}{c}{$N_1$} && \multicolumn{4}{c}{$N_2$} && \multicolumn{4}{c}{$N_3$} && \multicolumn{4}{c}{$N_4$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){7-10}\cmidrule(lr){12-15}\cmidrule(lr){17-20}
+ & 0 & 1 & 2 & 3 && 4 & 5 & 6 & 7 && 8 & 9 & 10 & 11 && 12 & 13 & 14 & 15 \\
+\hline
+\\[-3mm]
+CN & 12 & 1 & 1 & 14 && 12 & 1 & 14 & 8 && 8 & 8 & 8 & 8 && 12 & 12 & 14 & 14 \\
+ESB & 1 & 1 & 1 & 3 && 4 & 4 & 1 & 3 && 4 & 4 & 4 & 4 && 15 & 15 & 15 & 15 \\
+DAM & 1 & 1 & 1 & 6 && 6 & 6 & 6 & 6 && 9 & 9 & 9 & 9 && 13 & 13 & 13 & 13 \\
+SKN & 9 & 9 & 3 & 3 && 4 & 4 & 4 & 4 && 9 & 9 & 9 & 9 && 12 & 12 & 12 & 12 \\
+\hline
+\end{tabular}
+\label{tab:optimo4}
 \end{table}
 
 \end{document}

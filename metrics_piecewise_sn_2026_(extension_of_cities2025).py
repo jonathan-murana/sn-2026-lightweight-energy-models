@@ -23,6 +23,8 @@ import seaborn as sns
 import numpy as np
 import pulp
 
+from nrmse_metrics import METRIC_COLUMNS, METRIC_DEFINITIONS, METRIC_LABELS, summarize_nrmse
+
 # Trace files are located next to this script.
 DATA_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = DATA_DIR / 'salida'
@@ -34,7 +36,7 @@ TABLE_EXPERIMENTS = [
     {
         'train': 'CN',
         'test': 'CN',
-        'title': r'RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in CN',
+        'title': r'Global NRMSE, observation-weighted mean cell NRMSE, and NRMSE in each grid cell for all proposed models in CN.',
         'label': 'tab:resumen_CN',
         'filename': 'resumen_CN.tex',
         'protocol': 'reference',
@@ -43,7 +45,7 @@ TABLE_EXPERIMENTS = [
         'train': 'CN',
         'test': 'CN',
         'protocol': '60_20_20',
-        'title': r'Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in CN (60/20/20 training/test/validation)',
+        'title': r'Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in CN (60/20/20 training/test/validation).',
         'label': 'tab:resumen_CN_validation_60_20_20',
         'filename': 'resumen_CN_validation_60_20_20.tex',
     },
@@ -51,7 +53,7 @@ TABLE_EXPERIMENTS = [
         'train': 'ESB',
         'test': 'ESB',
         'protocol': '60_20_20',
-        'title': r'Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in ESB (60/20/20 training/test/validation)',
+        'title': r'Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in ESB (60/20/20 training/test/validation).',
         'label': 'tab:resumen_ESB_validation_60_20_20',
         'filename': 'resumen_ESB_validation_60_20_20.tex',
     },
@@ -59,7 +61,7 @@ TABLE_EXPERIMENTS = [
         'train': 'DAM',
         'test': 'DAM',
         'protocol': '60_20_20',
-        'title': r'Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in DAM (60/20/20 training/test/validation)',
+        'title': r'Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in DAM (60/20/20 training/test/validation).',
         'label': 'tab:resumen_DAM_validation_60_20_20',
         'filename': 'resumen_DAM_validation_60_20_20.tex',
     },
@@ -67,14 +69,14 @@ TABLE_EXPERIMENTS = [
         'train': 'SKN',
         'test': 'SKN',
         'protocol': '60_20_20',
-        'title': r'Validation RMSE in each grid cell and $\overline{\text{RMSE}}$ for all proposed models in SKN (60/20/20 training/test/validation)',
+        'title': r'Validation global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE in SKN (60/20/20 training/test/validation).',
         'label': 'tab:resumen_SKN_validation_60_20_20',
         'filename': 'resumen_SKN_validation_60_20_20.tex',
     },
     {
         'train': 'SKN',
         'test': 'DAM',
-        'title': 'Error in each grid cell and global error for all proposed models trained on SKN and tested on DAM',
+        'title': 'Global NRMSE, observation-weighted mean cell NRMSE, and cell NRMSE for all proposed models trained on SKN and tested on DAM.',
         'label': 'tab:resumen_SKN_DAM',
         'filename': 'resumen_SKN_DAM.tex',
     },
@@ -86,7 +88,7 @@ TABLE_EXPERIMENTS = [
             'DAM': 'resumen_DAM_validation_60_20_20.tex',
             'SKN': 'resumen_SKN_validation_60_20_20.tex',
         },
-        'title': r'Differences in validation $\overline{\text{RMSE}}$ relative to PM ($\Delta=\overline{\text{RMSE}}_{\mathrm{model}}-\overline{\text{RMSE}}_{\mathrm{PM}}$). Mean is the unweighted average across nodes.',
+        'title': r'Differences in validation global NRMSE and observation-weighted mean cell NRMSE relative to PM ($\Delta=\mathrm{metric}_{\mathrm{model}}-\mathrm{metric}_{\mathrm{PM}}$). Mean averages each difference across nodes with equal node weights.',
         'label': 'tab:diferencias_PM_validation_60_20_20',
         'filename': 'diferencias_PM_validation_60_20_20.tex',
     },
@@ -95,9 +97,9 @@ TABLE_EXPERIMENTS = [
             'kind': 'pm_cell_difference',
             'sources': {node: f'resumen_{node}_validation_60_20_20.tex'},
             'title': (
-                r'Differences in validation RMSE relative to PM in each grid cell of '
+                r'Differences in validation NRMSE relative to PM in each grid cell of '
                 + node
-                + r'. Negative values indicate lower error; $\overline{\Delta}$ is the unweighted mean across the 16 cells.'
+                + r'. $\Delta_{\mathrm{global}}$ and $\Delta_{\mathrm{w}}$ are differences in global NRMSE and observation-weighted mean cell NRMSE. Negative values indicate lower error.'
             ),
             'label': f'tab:diferencias_PM_por_celda_{node}_validation_60_20_20',
             'filename': f'diferencias_PM_por_celda_{node}_validation_60_20_20.tex',
@@ -114,7 +116,7 @@ TABLE_EXPERIMENTS = [
     {
         'kind': 'cross_node_summary',
         'nodes': ('CN', 'ESB', 'DAM', 'SKN'),
-        'title': r'$\overline{\text{RMSE}}$ for all models across all studied nodes. Columns are grouped by training node, with each group reporting results over all evaluation nodes. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.',
+        'title': r'Global NRMSE and observation-weighted mean cell NRMSE for all models across all studied nodes, shown in separate panels. Columns are grouped by training node. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.',
         'label': 'tab:rmse_global_summary',
         'filename': 'resumen_cross_node_L_origen.tex',
     },
@@ -128,6 +130,15 @@ TABLE_EXPERIMENTS = [
         'caption_examples': (('BN', 'CN'), (r'$\text{NCL}_1$', 'DAM')),
         'label': 'tab:observaciones_por_modelo_por_nodo',
         'filename': 'observaciones_por_modelo_por_nodo.tex',
+    },
+    {
+        'kind': 'submodel_selections',
+        'sources': {'selections': 'resumen_cross_node_L_origen.tex'},
+        'nodes': ('CN', 'ESB', 'DAM', 'SKN'),
+        'model': r'$\text{E}_4$',
+        'title': r'Submodel chosen by $\text{E}_4$ in each node',
+        'label': 'tab:optimo4',
+        'filename': 'submodelos_E4_por_nodo.tex',
     },
 ]
 
@@ -183,7 +194,8 @@ def prepare_reference_nodes(data_train, data_test, source_projection=None):
     return normalized_train_df, normalized_test_df, model_train_
 
 
-def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=None):
+def build_reference_experiment(data_train, data_test, source_projection=None):
+    """Retain individual evaluation residuals as well as the cell error matrix."""
     normalized_train_df, normalized_test_df, _ = prepare_reference_nodes(
         data_train, data_test, source_projection
     )
@@ -247,12 +259,15 @@ def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=N
 
     # Evaluate each model on all test sets.
     final = []
+    residuals = {}
 
     for z_train, model in models.items():
         for z_test, (x, y) in test_sets.items():
 
             y_pred = model.predict(x)
-            rmse = np.sqrt(((y_pred - y) ** 2).mean())
+            errors = y_pred - y.to_numpy()
+            residuals[z_train, z_test] = errors
+            rmse = np.sqrt(np.mean(errors ** 2))
 
             final.append({
                 'trained_on': z_train,
@@ -260,17 +275,24 @@ def lineal_by_zone_all(data_train, data_test, label, metric, source_projection=N
                 'rmse': rmse * 100  # Scale normalized RMSE by 100.
             })
 
-    return pd.DataFrame(final)
+    matrix = pd.DataFrame(final).pivot(
+        index='trained_on', columns='tested_on', values='rmse'
+    )
+    return {'matrix': matrix, 'residuals': residuals}
 
 def get_matrix(data_train, data_test, miLabel, source_projection=None):
-  # Run the regional evaluations.
-  final = lineal_by_zone_all(
-      data_train, data_test, miLabel, 'RMSE', source_projection
-  )
-  #print(final)
-  # Pivot the results into a 16x16 matrix.
-  rmse_matrix = final.pivot(index='trained_on', columns='tested_on', values='rmse')
-  return rmse_matrix
+    return build_reference_experiment(
+        data_train, data_test, source_projection
+    )['matrix']
+
+
+def evaluation_cell_counts(evaluation):
+    """Return evaluation population sizes in the error matrix's column order."""
+    matrix = evaluation['matrix']
+    return np.array([
+        len(evaluation['residuals'][matrix.index[0], zone])
+        for zone in matrix.columns
+    ], dtype=int)
 
 
 def split_training_test_validation(data, random_state=SPLIT_RANDOM_STATE):
@@ -336,22 +358,29 @@ def fit_training_piecewise(training):
     return fitted, prepared
 
 
-def partition_error_matrix(prepared, fitted, partition_name):
+def partition_evaluation(prepared, fitted, partition_name):
     """Evaluate the same fixed models on an entire partition."""
     matrix = pd.DataFrame(
         index=pd.Index(range(16), name='trained_on'),
         columns=pd.Index(range(16), name='tested_on'), dtype=float,
     )
+    residuals = {}
     for zone in range(16):
         zone_data = prepared[prepared['zone'] == zone]
         if zone_data.empty:
             raise ValueError(f'La particion {partition_name} no tiene registros en la zona {zone}')
         for source_zone, model in fitted['models'].items():
             predictions = model.predict(zone_data[['L', 'cycles']])
+            errors = predictions - zone_data['real'].to_numpy()
+            residuals[source_zone, zone] = errors
             matrix.loc[source_zone, zone] = (
-                np.sqrt(np.mean((predictions - zone_data['real'].to_numpy()) ** 2)) * 100
+                np.sqrt(np.mean(errors ** 2)) * 100
             )
-    return matrix
+    return {'matrix': matrix, 'residuals': residuals}
+
+
+def partition_error_matrix(prepared, fitted, partition_name):
+    return partition_evaluation(prepared, fitted, partition_name)['matrix']
 
 
 def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
@@ -361,11 +390,17 @@ def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
         'training': training,
         'test': transform_partition(partitions['test'], fitted),
     }
-    selection_matrix = partition_error_matrix(prepared['test'], fitted, 'test')
+    selection_evaluation = partition_evaluation(prepared['test'], fitted, 'test')
+    selection_matrix = selection_evaluation['matrix']
+    selection_residuals = selection_evaluation['residuals']
+    selection_counts = prepared['test']['zone'].value_counts().reindex(
+        selection_matrix.columns, fill_value=0
+    ).to_numpy()
     selections = get_model_selections(selection_matrix)
     # Finalize model selection before inspecting validation errors.
     prepared['validation'] = transform_partition(partitions['validation'], fitted)
-    validation_matrix = partition_error_matrix(prepared['validation'], fitted, 'validation')
+    validation_evaluation = partition_evaluation(prepared['validation'], fitted, 'validation')
+    validation_matrix = validation_evaluation['matrix']
     membership = pd.concat([
         pd.DataFrame(
             {'partition': name, 'zone': frame['zone']}, index=frame.index
@@ -384,11 +419,20 @@ def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
         'preprocessing_fit_partition': 'training',
         'regression_fit_partition': 'training',
         'model_selection_partition': 'test',
+        'BN_selection': bn_selection_audit(
+            selection_matrix, selection_counts, 'test', selection_residuals,
+            dict(selections)['BN'],
+        ),
+        'E4_selection': e4_selection_audit(
+            selection_matrix, selection_counts, 'test', selection_residuals,
+            dict(selections)[r'$\text{E}_4$'],
+        ),
         'reported_error_partition': 'validation',
         'refit_after_selection': False,
         'training_energy_range_J': fitted['energy_scaler'].data_range_[0].item(),
-        'reported_error': '100 * RMSE normalized with training energy range',
-        'reported_mean': 'Unweighted arithmetic mean of the 16 cell RMSE values',
+        'reported_error': 'NRMSE: energy normalized with training energy range, multiplied by 100',
+        'reported_metrics': METRIC_DEFINITIONS,
+        'weighting_counts_partition': 'validation',
         'cell_numbering': '4 * L_bin + cycles_bin; bins in increasing order',
         'normalized_bin_thresholds': [0.25, 0.5, 0.75],
         'out_of_training_range': 'Assign to outer grid cell without clipping features or energy',
@@ -397,7 +441,9 @@ def build_validation_experiment(data, random_state=SPLIT_RANDOM_STATE):
     }
     return {
         'selection_matrix': selection_matrix,
+        'selection_residuals': selection_residuals,
         'validation_matrix': validation_matrix,
+        'validation_residuals': validation_evaluation['residuals'],
         'membership': membership,
         'metadata': metadata,
         'fitted': fitted,
@@ -416,25 +462,171 @@ def plot_matrix(rmse_matrix, label):
 
 """Model evaluation."""
 
-def heuristic(matrix):
-  n= int(math.sqrt(len(matrix)))
-  C = np.arange(n*n).reshape(n, n)
-  e =  list(range(n))
-  for k in list(range(n)):
-    e[k] = -1
-    mean_tot = np.inf
-    for i in C[k]:
-      mean = np.sum(matrix[i,C[k][:]])/n
-      if mean < mean_tot:
-        mean_tot = mean
-        e[k] = i
+def heuristic(matrix, cell_counts):
+    """Select one BN regression per block; equal counts give equal cell weights."""
+    matrix = np.asarray(matrix, dtype=float)
+    cell_counts = np.asarray(cell_counts, dtype=float)
+    n = math.isqrt(len(matrix))
+    if matrix.shape != (n * n, n * n) or n == 0:
+        raise ValueError('BN requiere una matriz cuadrada con una grilla completa')
+    if (cell_counts.shape != (matrix.shape[1],)
+            or not np.isfinite(cell_counts).all() or (cell_counts < 0).any()):
+        raise ValueError('BN requiere un conteo finito y no negativo por celda')
+    if not np.isfinite(matrix).all():
+        raise ValueError('BN requiere errores por celda finitos')
+    choices = []
+    for group in np.arange(n * n).reshape(n, n):
+        weights = cell_counts[group]
+        if weights.sum() <= 0:
+            raise ValueError('Cada grupo de BN necesita observaciones de seleccion')
+        scores = [np.average(matrix[row, group], weights=weights) for row in group]
+        choices.append(int(group[np.argmin(scores)]))
+    return [row for row in choices for _ in range(n)]
 
 
-  return  [v for v in [int(v) for v in e] for _ in range(n)]
+def selection_squared_error_matrix(matrix, residuals):
+    """Sum individual squared residuals for each candidate/evaluation-cell pair."""
+    costs = np.empty(matrix.shape, dtype=float)
+    counts = np.empty(len(matrix.columns), dtype=int)
+    for row, source in enumerate(matrix.index):
+        for col, target in enumerate(matrix.columns):
+            errors = np.asarray(residuals[source, target], dtype=float)
+            if errors.ndim != 1 or not errors.size or not np.isfinite(errors).all():
+                raise ValueError('La seleccion global requiere residuos individuales finitos por celda')
+            if row == 0:
+                counts[col] = errors.size
+            elif errors.size != counts[col]:
+                raise ValueError('Todos los candidatos deben evaluar las mismas observaciones por celda')
+            costs[row, col] = np.sum(errors ** 2)
+    # Cell NRMSE values, rounding, and training populations do not enter here.
+    return costs
 
-def solver(matrix, max_distinct_rows,same_row):
-    num_rows = len(matrix)
-    num_cols = len(matrix[0])
+
+def global_bn_selection(squared_errors):
+    """Minimize BN's individual squared errors independently in each block."""
+    squared_errors = np.asarray(squared_errors, dtype=float)
+    n = math.isqrt(len(squared_errors))
+    if (n == 0 or squared_errors.shape != (n * n, n * n)
+            or not np.isfinite(squared_errors).all() or (squared_errors < 0).any()):
+        raise ValueError('BN global requiere una grilla cuadrada de sumas de errores cuadrados finitas')
+    choices = []
+    for group in np.arange(n * n).reshape(n, n):
+        scores = squared_errors[np.ix_(group, group)].sum(axis=1)
+        choices.append(int(group[np.argmin(scores)]))
+    return [row for row in choices for _ in range(n)]
+
+
+def selection_residual_metrics(matrix, residuals, selection, columns=None):
+    """Calculate reported metrics directly from the selected observation errors."""
+    if columns is None:
+        columns = range(len(matrix.columns))
+    return summarize_nrmse([
+        residuals[matrix.index[selection[col]], matrix.columns[col]] for col in columns
+    ])
+
+
+def bn_selection_audit(matrix, cell_counts, partition, residuals, unweighted_selection):
+    """Record active equal-cell BN choices and the alternative criteria."""
+    counts = np.asarray(cell_counts, dtype=int)
+    old = list(unweighted_selection)
+    new = heuristic(matrix.to_numpy(), counts)
+    global_selection = global_bn_selection(selection_squared_error_matrix(matrix, residuals))
+    n = math.isqrt(len(counts))
+    groups = []
+    for group_index, group in enumerate(np.arange(len(counts)).reshape(n, n)):
+        old_row, new_row = old[group[0]], new[group[0]]
+        groups.append({
+            'group': group_index,
+            'evaluation_cells': group.tolist(),
+            'unweighted_training_cell': old_row,
+            'weighted_training_cell': new_row,
+            'changed': old_row != new_row,
+            'selection_observations': int(counts[group].sum()),
+            'unweighted_selection_weighted_NRMSE': float(np.average(
+                matrix.to_numpy()[old_row, group], weights=counts[group]
+            )),
+            'weighted_selection_weighted_NRMSE': float(np.average(
+                matrix.to_numpy()[new_row, group], weights=counts[group]
+            )),
+            'global_training_cell': global_selection[group[0]],
+            'changed_from_weighted_mean': new_row != global_selection[group[0]],
+            'weighted_selection_global_NRMSE': selection_residual_metrics(
+                matrix, residuals, new, group
+            )['global_NRMSE'],
+            'global_selection_global_NRMSE': selection_residual_metrics(
+                matrix, residuals, global_selection, group
+            )['global_NRMSE'],
+        })
+    return {
+        'criterion': 'unweighted_mean_NRMSE',
+        'objective': 'Arithmetic mean of cell NRMSE values, assigning equal weight to every evaluation cell',
+        'counts_partition': partition,
+        'cell_counts': counts.tolist(),
+        'unweighted_selected_rows': old,
+        'weighted_selected_rows': new,
+        'global_selected_rows': global_selection,
+        'weighted_training_cells': sorted(set(new)),
+        'global_training_cells': sorted(set(global_selection)),
+        'weighted_selection_global_NRMSE': selection_residual_metrics(
+            matrix, residuals, new
+        )['global_NRMSE'],
+        'global_selection_global_NRMSE': selection_residual_metrics(
+            matrix, residuals, global_selection
+        )['global_NRMSE'],
+        'groups': groups,
+    }
+
+
+def selection_audit_cases(metadata_by_table, audit_key):
+    """Collect each source/protocol selection audit once across generated tables."""
+    cases = {}
+    for metadata in metadata_by_table.values():
+        protocol = metadata.get('protocol')
+        random_state = metadata.get('random_state', SPLIT_RANDOM_STATE)
+        if audit_key in metadata:
+            source = metadata.get('selection_node', metadata.get('trace'))
+            cases[protocol, source, random_state] = metadata[audit_key]
+        for source, source_metadata in metadata.get('sources', {}).items():
+            if isinstance(source_metadata, dict) and audit_key in source_metadata:
+                cases[protocol, source, random_state] = source_metadata[audit_key]
+    return cases
+
+
+def bn_selection_comparison(metadata_by_table):
+    """List the equal-cell and weighted BN choices for each unique experiment."""
+    cases = selection_audit_cases(metadata_by_table, 'BN_selection')
+    rows = []
+    for (protocol, source, random_state), audit in cases.items():
+        for group in audit['groups']:
+            row = {key: group[key] for key in (
+                'group', 'evaluation_cells', 'unweighted_training_cell',
+                'weighted_training_cell', 'changed', 'selection_observations',
+                'unweighted_selection_weighted_NRMSE', 'weighted_selection_weighted_NRMSE',
+            )}
+            row['evaluation_cells'] = ','.join(map(str, row['evaluation_cells']))
+            rows.append(dict(
+                protocol=protocol, source_node=source, random_state=random_state,
+                selection_partition=audit['counts_partition'], **row,
+            ))
+    return pd.DataFrame(rows)
+
+def solver(matrix, max_distinct_rows, same_row, cell_counts=None):
+    """Minimize additive assignment costs with a limit on selected regressions.
+
+    Cell NRMSE costs with equal weights minimize their arithmetic mean.
+    Optional cell weights and squared residual costs support alternative criteria.
+    """
+    matrix = np.asarray(matrix, dtype=float)
+    if matrix.ndim != 2 or not matrix.size or not np.isfinite(matrix).all():
+        raise ValueError('El optimizador requiere una matriz no vacia de errores finitos')
+    num_rows, num_cols = matrix.shape
+    weights = np.ones(num_cols)
+    if cell_counts is not None:
+        counts = np.asarray(cell_counts, dtype=float)
+        if (counts.shape != (num_cols,) or not np.isfinite(counts).all()
+                or (counts < 0).any() or counts.sum() <= 0):
+            raise ValueError('El optimizador requiere un conteo finito no negativo por celda y un total positivo')
+        weights = counts / counts.sum()
 
     # Create the optimization problem.
     prob = pulp.LpProblem("Cell_Selection_MinimizeError", pulp.LpMinimize)
@@ -447,8 +639,8 @@ def solver(matrix, max_distinct_rows,same_row):
     row_marker = {row: pulp.LpVariable(f'row_marker_{row}', 0, 1, pulp.LpBinary)
                   for row in range(num_rows)}
 
-    # Objective: minimize the sum of the selected errors.
-    prob += pulp.lpSum(cells[(row, col)] * matrix[row][col]
+    # With equal cell weights, minimizing the sum also minimizes the mean.
+    prob += pulp.lpSum(cells[(row, col)] * (matrix[row][col] * weights[col])
                        for row in range(num_rows) for col in range(num_cols))
 
     if same_row:
@@ -491,6 +683,102 @@ def solver(matrix, max_distinct_rows,same_row):
     #print(selected_cells)
     return [fila for fila, col in sorted(selected_cells, key=lambda x: x[1])]
 
+
+def e4_selection_audit(matrix, cell_counts, partition, residuals, unweighted_selection):
+    """Record active equal-cell E4 choices and the alternative criteria."""
+    counts = np.asarray(cell_counts, dtype=int)
+    old = list(unweighted_selection)
+    new = solver(matrix.to_numpy(), 4, False, counts)
+    global_selection = solver(selection_squared_error_matrix(matrix, residuals), 4, False)
+    values = matrix.to_numpy()
+    old_errors = values[old, np.arange(len(counts))]
+    new_errors = values[new, np.arange(len(counts))]
+    return {
+        'criterion': 'unweighted_mean_NRMSE',
+        'objective': 'Arithmetic mean of cell NRMSE values, assigning equal weight to every evaluation cell',
+        'counts_partition': partition,
+        'cell_counts': counts.tolist(),
+        'maximum_training_cells': 4,
+        'unweighted_selected_rows': old,
+        'weighted_selected_rows': new,
+        'global_selected_rows': global_selection,
+        'unweighted_training_cells': sorted(set(old)),
+        'weighted_training_cells': sorted(set(new)),
+        'global_training_cells': sorted(set(global_selection)),
+        'removed_training_cells': sorted(set(old) - set(new)),
+        'added_training_cells': sorted(set(new) - set(old)),
+        'unweighted_selection_weighted_NRMSE': float(np.average(old_errors, weights=counts)),
+        'weighted_selection_weighted_NRMSE': float(np.average(new_errors, weights=counts)),
+        'weighted_selection_global_NRMSE': selection_residual_metrics(
+            matrix, residuals, new
+        )['global_NRMSE'],
+        'global_selection_global_NRMSE': selection_residual_metrics(
+            matrix, residuals, global_selection
+        )['global_NRMSE'],
+        'cells': [
+            {
+                'evaluation_cell': col,
+                'unweighted_training_cell': old[col],
+                'weighted_training_cell': new[col],
+                'changed': old[col] != new[col],
+                'selection_observations': int(counts[col]),
+                'unweighted_cell_NRMSE': float(old_errors[col]),
+                'weighted_cell_NRMSE': float(new_errors[col]),
+                'global_training_cell': global_selection[col],
+                'changed_from_weighted_mean': new[col] != global_selection[col],
+            }
+            for col in range(len(counts))
+        ],
+    }
+
+
+def e4_selection_comparison(metadata_by_table):
+    """List all E4 assignment changes, including unchanged source/protocol cases."""
+    rows = []
+    for (protocol, source, random_state), audit in selection_audit_cases(
+            metadata_by_table, 'E4_selection').items():
+        for cell in audit['cells']:
+            historical_cell = {key: cell[key] for key in (
+                'evaluation_cell', 'unweighted_training_cell', 'weighted_training_cell',
+                'changed', 'selection_observations', 'unweighted_cell_NRMSE',
+                'weighted_cell_NRMSE',
+            )}
+            rows.append(dict(
+                protocol=protocol, source_node=source, random_state=random_state,
+                selection_partition=audit['counts_partition'],
+                unweighted_training_cells=','.join(map(str, audit['unweighted_training_cells'])),
+                weighted_training_cells=','.join(map(str, audit['weighted_training_cells'])),
+                unweighted_selection_weighted_NRMSE=audit['unweighted_selection_weighted_NRMSE'],
+                weighted_selection_weighted_NRMSE=audit['weighted_selection_weighted_NRMSE'],
+                **historical_cell,
+            ))
+    return pd.DataFrame(rows)
+
+
+def global_selection_comparison(metadata_by_table, model):
+    """Compare the global and weighted-mean alternatives to equal-cell selection."""
+    rows = []
+    for (protocol, source, random_state), audit in selection_audit_cases(
+            metadata_by_table, f'{model}_selection').items():
+        assignments = audit['groups'] if model == 'BN' else audit['cells']
+        for assignment in assignments:
+            cells = (assignment['evaluation_cells'] if model == 'BN'
+                     else [assignment['evaluation_cell']])
+            rows.append(dict(
+                protocol=protocol, source_node=source, random_state=random_state,
+                selection_partition=audit['counts_partition'],
+                baseline_criterion='weighted_mean_NRMSE', criterion='global_NRMSE',
+                weighted_training_cells=','.join(map(str, audit['weighted_training_cells'])),
+                global_training_cells=','.join(map(str, audit['global_training_cells'])),
+                baseline_global_NRMSE=audit['weighted_selection_global_NRMSE'],
+                global_NRMSE=audit['global_selection_global_NRMSE'],
+                evaluation_cells=','.join(map(str, cells)),
+                weighted_training_cell=assignment['weighted_training_cell'],
+                global_training_cell=assignment['global_training_cell'],
+                changed=assignment['changed_from_weighted_mean'],
+            ))
+    return pd.DataFrame(rows)
+
 """Evaluation utilities."""
 
 def get_cells_from_list_col_row(df, index_list):
@@ -509,17 +797,17 @@ def get_cells_from_list_col_row(df, index_list):
 
     return values
 
-def rmse_table_latex(rows, model_names, title, label):
+def nrmse_table_latex(rows, model_names, title, label):
     """
     rows: list of lists
-          each row = [rmse_global, cell0, cell1, ..., cell15]
+          each row = [global_NRMSE, weighted_mean_NRMSE, cell0, ..., cell15]
     model_names: list of strings (one per row)
     title: table caption
     label: LaTeX label
     """
 
-    if len(rows) != len(model_names) or any(len(row) != 17 for row in rows):
-        raise ValueError('Cada modelo debe tener un promedio y 16 RMSE por celda')
+    if len(rows) != len(model_names) or any(len(row) != 18 for row in rows):
+        raise ValueError('Cada modelo debe tener dos metricas NRMSE y 16 NRMSE por celda')
     if not np.isfinite(rows).all():
         raise ValueError('La tabla contiene errores no finitos')
 
@@ -531,16 +819,23 @@ def rmse_table_latex(rows, model_names, title, label):
     latex.append(r"\setlength{\tabcolsep}{2.5pt}")
     latex.append(r"%\setlength{\abovecaptionskip}{1pt}")
     latex.append(r"%\setlength{\belowcaptionskip}{1pt}")
-    latex.append(rf"\caption{{{title}}}")
+    explanation = (
+        r' All NRMSE values are multiplied by 100. '
+        r'$\mathrm{NRMSE}_{\mathrm{global}}$ is calculated directly over all evaluation observations; '
+        r'$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$ weights cell NRMSE values by their evaluation observation counts.'
+        r' $\mathrm{E}_4$ and BN select their local regressions by minimizing the unweighted arithmetic mean of cell NRMSE values on the selection subset.'
+    )
+    latex.append(rf"\caption{{{title}{explanation}}}")
     latex.append(rf"\label{{{label}}}")
-    latex.append(r"\begin{tabular}{l" + "r" * 17 + "}")
+    latex.append(r"\begin{tabular}{l" + "r" * 18 + "}")
     latex.append(r"\toprule")
     latex.append(
-        r"\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\text{RMSE}}$} "
-        r"& \multicolumn{16}{c}{RMSE for each grid cell} \\"
+        r"\multirow{2}{*}{Model} & \multirow{2}{*}{" + METRIC_LABELS['global_NRMSE']
+        + r"} & \multirow{2}{*}{" + METRIC_LABELS['weighted_mean_NRMSE']
+        + r"} & \multicolumn{16}{c}{NRMSE for each grid cell} \\"
     )
-    latex.append(r"\cmidrule(lr){3-18}")
-    latex.append(rf" & & {header_cols} \\")
+    latex.append(r"\cmidrule(lr){4-19}")
+    latex.append(rf" & & & {header_cols} \\")
     latex.append(r"\midrule")
 
     for model, row in zip(model_names, rows):
@@ -556,11 +851,12 @@ def rmse_table_latex(rows, model_names, title, label):
     return "\n".join(latex)
 
 def get_model_selections(matrix_orig):
-    """Select E4 and BN using only the selection matrix."""
+    """Select E4 and BN by the unweighted arithmetic mean of cell NRMSE values."""
+    cell_errors = matrix_orig.to_numpy()
     return [
         ('PM', list(range(16))),
-        (r'$\text{E}_4$', solver(matrix_orig.values, 4, False)),
-        ('BN', heuristic(matrix_orig.values)),
+        (r'$\text{E}_4$', solver(cell_errors, 4, False)),
+        ('BN', heuristic(cell_errors, np.ones(len(matrix_orig.columns)))),
         (r'$\text{NCL}_1$', [0,0,0,0,4,4,4,4,8,8,8,8,12,12,12,12]),
         (r'$\text{NCL}_2$', [1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13]),
         (r'$\text{NCL}_3$', [2,2,2,2,6,6,6,6,10,10,10,10,14,14,14,14]),
@@ -571,27 +867,33 @@ def get_model_selections(matrix_orig):
     ]
 
 
-def evaluate_models(matrix_orig, matrix, selections=None):
-    """Evaluate selections fixed before inspecting the evaluation matrix."""
+def evaluate_models(matrix_orig, matrix, residuals, selections):
+    """Evaluate fixed selections using individual residuals for every test point."""
     if matrix_orig.shape != (16, 16) or matrix.shape != (16, 16):
         raise ValueError('Los modelos requieren las 16 zonas en ambas matrices')
     if not (matrix_orig.index.equals(matrix.index)
             and matrix.index.equals(matrix.columns)
             and matrix_orig.index.equals(matrix_orig.columns)):
         raise ValueError('Las matrices deben usar las mismas zonas y el mismo orden')
-    if selections is None:
-        selections = get_model_selections(matrix_orig)
     rows = []
     model_names = []
     for model_name, selection in selections:
+        if len(selection) != 16:
+            raise ValueError('Cada modelo debe asignar una regresion a cada celda')
         errors = get_cells_from_list_col_row(matrix, selection)
-        rows.append([float(np.mean(errors))] + [float(error) for error in errors])
+        selected_residuals = [
+            residuals[matrix.index[row], matrix.columns[col]]
+            for col, row in enumerate(selection)
+        ]
+        metrics = summarize_nrmse(selected_residuals)
+        rows.append([metrics[metric] for metric in METRIC_COLUMNS]
+                    + [float(error) for error in errors])
         model_names.append(model_name)
     return rows, model_names
 
 
 def compute_pm_differences(node_tables):
-    """Compute signed RMSE differences before any output rounding."""
+    """Compute signed differences for both NRMSE summaries before rounding."""
     if not node_tables:
         raise ValueError('Se necesita al menos un nodo para comparar con PM')
     differences = pd.DataFrame()
@@ -602,25 +904,27 @@ def compute_pm_differences(node_tables):
             differences = pd.DataFrame(index=table.index.copy())
         elif set(table.index) != set(differences.index):
             raise ValueError('Todos los nodos deben contener los mismos modelos')
-        values = table['mean_RMSE'].reindex(differences.index).astype(float)
-        if not np.isfinite(values).all():
-            raise ValueError(f'El nodo {node} contiene errores no finitos')
-        differences[node] = values - values.loc['PM']
-    differences['Mean'] = differences.mean(axis=1)
+        for metric in METRIC_COLUMNS:
+            values = table[metric].reindex(differences.index).astype(float)
+            if not np.isfinite(values).all():
+                raise ValueError(f'El nodo {node} contiene errores no finitos')
+            differences[f'{node}_{metric}'] = values - values.loc['PM']
+    for metric in METRIC_COLUMNS:
+        columns = [f'{node}_{metric}' for node in node_tables]
+        differences[f'Mean_{metric}'] = differences[columns].mean(axis=1)
     differences.index.name = 'Model'
     return differences
 
 
 def compute_pm_cell_differences(table):
-    """Subtract PM in each cell and average the 16 unrounded differences."""
+    """Subtract PM for both NRMSE summaries and for each matching grid cell."""
     if not table.index.is_unique or 'PM' not in table.index:
         raise ValueError('La tabla necesita modelos unicos y una fila PM')
-    columns = [f'cell_{cell}' for cell in range(16)]
+    columns = list(METRIC_COLUMNS) + [f'cell_{cell}' for cell in range(16)]
     cells = table[columns].astype(float)
     if not np.isfinite(cells.to_numpy()).all():
         raise ValueError('La tabla contiene errores por celda no finitos')
     differences = cells.subtract(cells.loc['PM'], axis='columns')
-    differences.insert(0, 'Mean', differences.mean(axis=1))
     differences.index.name = 'Model'
     return differences
 
@@ -639,13 +943,28 @@ def pm_difference_table_latex(differences, title, label, cellwise=False):
     ]
     if cellwise:
         latex.extend([
-            r'\multirow{2}{*}{Model} & \multirow{2}{*}{$\overline{\Delta}$}'
+            r'\multirow{2}{*}{Model} & \multirow{2}{*}{$\Delta_{\mathrm{global}}$}'
+            r' & \multirow{2}{*}{$\Delta_{\mathrm{w}}$}'
             r' & \multicolumn{16}{c}{$\Delta$ for each grid cell} \\',
-            r'\cmidrule(lr){3-18}',
-            ' & & ' + ' & '.join(str(cell) for cell in range(16)) + r' \\',
+            r'\cmidrule(lr){4-19}',
+            ' & & & ' + ' & '.join(str(cell) for cell in range(16)) + r' \\',
         ])
     else:
-        latex.append('Model & ' + ' & '.join(differences.columns) + r' \\')
+        groups = [
+            column.removesuffix('_global_NRMSE')
+            for column in differences.columns if column.endswith('_global_NRMSE')
+        ]
+        latex.append(' & ' + ' & '.join(
+            rf'\multicolumn{{2}}{{c}}{{{group}}}' for group in groups
+        ) + r' \\')
+        latex.append(''.join(
+            rf'\cmidrule(lr){{{2 + 2 * position}-{3 + 2 * position}}}'
+            for position in range(len(groups))
+        ))
+        latex.append('Model & ' + ' & '.join(
+            label for _ in groups for label in
+            (r'$\Delta_{\mathrm{global}}$', r'$\Delta_{\mathrm{w}}$')
+        ) + r' \\')
     latex.append(r'\midrule')
     for model, row in differences.iterrows():
         values = [
@@ -783,6 +1102,46 @@ def model_training_observations_table_latex(summary, nodes, title, label):
     return '\n'.join(latex)
 
 
+def submodel_selections_table_latex(selections, title, label):
+    """Display the selected training cell for each of the 16 evaluation cells."""
+    latex = [
+        r'\begin{table}[h!]',
+        r'\color{blue}',
+        r'\setlength{\abovecaptionskip}{0pt}',
+        r'\setlength{\belowcaptionskip}{0pt}',
+        r'\setlength{\tabcolsep}{3.5pt}',
+        r'\renewcommand{\arraystretch}{1.0}',
+        r'\centering',
+        rf'\caption{{{title}}}',
+        r'\begin{tabular}{c cccc c cccc c cccc c cccc}',
+        r'\hline',
+        r'\\[-3mm]',
+        r'\multicolumn{20}{c}{Estimated cell grid} \\',
+        r'\cmidrule(lr){2-20}',
+        r'\multirow{1}{*}{Node} & ' + ' && '.join(
+            rf'\multicolumn{{4}}{{c}}{{$N_{block + 1}$}}' for block in range(4)
+        ) + r' \\',
+        ''.join(rf'\cmidrule(lr){{{2 + 5 * block}-{5 + 5 * block}}}'
+                for block in range(4)),
+        ' & ' + ' && '.join(
+            ' & '.join(str(cell) for cell in range(4 * block, 4 * block + 4))
+            for block in range(4)
+        ) + r' \\',
+        r'\hline',
+        r'\\[-3mm]',
+    ]
+    for node, row in selections.iterrows():
+        blocks = [
+            ' & '.join(str(int(value)) for value in row.iloc[4 * block:4 * block + 4])
+            for block in range(4)
+        ]
+        latex.append(str(node) + ' & ' + ' && '.join(blocks) + r' \\')
+    latex.extend([
+        r'\hline', r'\end{tabular}', rf'\label{{{label}}}', r'\end{table}',
+    ])
+    return '\n'.join(latex)
+
+
 def build_cross_node_summary(traces, nodes, matrix_cache=None):
     """Select on the source node and evaluate all destinations using its L."""
     if matrix_cache is None:
@@ -796,17 +1155,19 @@ def build_cross_node_summary(traces, nodes, matrix_cache=None):
         'L_coefficients_policy': 'Fit on full source node; reuse on all destinations',
         'normalization': 'Independent MinMaxScaler on each full node, as in the reference',
         'local_regression_fit': '70% of each source region',
-        'model_selection': 'E4 and BN use the source-to-source 30% error matrix',
+        'model_selection': 'E4 and BN minimize the unweighted arithmetic mean of cell NRMSE values, using only the source-to-source 30% selection subset.',
         'evaluation': '30% of each destination region; same source models and selections for every destination',
-        'reported_error': '100 * unweighted mean of the 16 region RMSE values; energy normalized per destination',
+        'reported_error': 'NRMSE: energy normalized per destination, multiplied by 100',
+        'reported_metrics': METRIC_DEFINITIONS,
+        'weighting_counts_partition': '30% evaluation subset of each destination region',
         'sources': {},
     }
 
-    def matrix_for(source, target, projection):
+    def evaluation_for(source, target, projection):
         key = (source, target)
         if key not in matrix_cache:
-            matrix_cache[key] = get_matrix(
-                traces[source], traces[target], source, source_projection=projection
+            matrix_cache[key] = build_reference_experiment(
+                traces[source], traces[target], source_projection=projection
             )
         return matrix_cache[key]
 
@@ -815,7 +1176,9 @@ def build_cross_node_summary(traces, nodes, matrix_cache=None):
         projection = LinearRegression().fit(
             traces[source][['L3', 'L2']], traces[source]['TotalEnergy']
         )
-        source_matrix = matrix_for(source, source, projection)
+        source_evaluation = evaluation_for(source, source, projection)
+        source_matrix = source_evaluation['matrix']
+        source_counts = evaluation_cell_counts(source_evaluation)
         selections = get_model_selections(source_matrix)
         metadata['sources'][source] = {
             'L_coefficients': {
@@ -823,15 +1186,32 @@ def build_cross_node_summary(traces, nodes, matrix_cache=None):
                 'L2': float(projection.coef_[1]),
             },
             'selected_rows': {name: selection for name, selection in selections},
+            'BN_selection': bn_selection_audit(
+                source_matrix, source_counts, '30% of each source region',
+                source_evaluation['residuals'], dict(selections)['BN'],
+            ),
+            'E4_selection': e4_selection_audit(
+                source_matrix, source_counts, '30% of each source region',
+                source_evaluation['residuals'], dict(selections)[r'$\text{E}_4$'],
+            ),
         }
         for target in nodes:
-            matrix = matrix_for(source, target, projection)
-            rows, model_names = evaluate_models(source_matrix, matrix, selections)
+            evaluation = evaluation_for(source, target, projection)
+            rows, model_names = evaluate_models(
+                source_matrix, evaluation['matrix'], evaluation['residuals'], selections
+            )
             if summary.empty:
                 summary = pd.DataFrame(index=pd.Index(model_names, name='Model'))
             elif list(summary.index) != model_names:
                 raise ValueError('Los origenes deben evaluar los mismos modelos')
-            summary[f'{source}_to_{target}'] = [row[0] for row in rows]
+            for metric_index, metric in enumerate(METRIC_COLUMNS):
+                summary[f'{source}_to_{target}_{metric}'] = [
+                    row[metric_index] for row in rows
+                ]
+            metadata['sources'][source].setdefault('evaluation_counts', {})[target] = [
+                len(evaluation['residuals'][evaluation['matrix'].index[0], zone])
+                for zone in evaluation['matrix'].columns
+            ]
     return summary, metadata
 
 
@@ -855,14 +1235,21 @@ def cross_node_summary_table_latex(summary, nodes, title, label):
         ' & ' + ' && '.join(blocks) + r' \\',
         ''.join(rules),
         'Model & ' + ' && '.join(' & '.join(nodes) for _ in nodes) + r' \\',
-        r'\midrule',
     ]
-    for model, row in summary.iterrows():
-        values = [
-            ' & '.join(f'{row[f"{source}_to_{target}"]:.1f}' for target in nodes)
-            for source in nodes
-        ]
-        latex.append(str(model) + ' & ' + ' && '.join(values) + r' \\')
+    column_count = 1 + len(nodes) * block_width + len(nodes) - 1
+    for metric in METRIC_COLUMNS:
+        latex.extend([
+            r'\midrule',
+            rf'\multicolumn{{{column_count}}}{{l}}{{{METRIC_LABELS[metric]}}} \\',
+        ])
+        for model, row in summary.iterrows():
+            values = [
+                ' & '.join(
+                    f'{row[f"{source}_to_{target}_{metric}"]:.1f}' for target in nodes
+                )
+                for source in nodes
+            ]
+            latex.append(str(model) + ' & ' + ' && '.join(values) + r' \\')
     latex.extend([r'\bottomrule', r'\end{tabular}', r'\end{table}'])
     return '\n'.join(latex)
 
@@ -906,7 +1293,8 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
             results.append((experiment, latex_code, frame))
             continue
         if experiment.get('kind') in (
-            'pm_difference', 'pm_cell_difference', 'model_training_observations'
+            'pm_difference', 'pm_cell_difference', 'model_training_observations',
+            'submodel_selections',
         ):
             derived_experiments.append(experiment)
             continue
@@ -916,8 +1304,37 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
         if protocol == 'reference':
             for source, target in ((train, train), (train, test)):
                 if (source, target) not in matrices:
-                    matrices[source, target] = get_matrix(traces[source], traces[target], source)
-            rows, model_names = evaluate_models(matrices[train, train], matrices[train, test])
+                    matrices[source, target] = build_reference_experiment(
+                        traces[source], traces[target]
+                    )
+            evaluation = matrices[train, test]
+            source_evaluation = matrices[train, train]
+            selection_counts = evaluation_cell_counts(source_evaluation)
+            selections = get_model_selections(source_evaluation['matrix'])
+            rows, model_names = evaluate_models(
+                source_evaluation['matrix'], evaluation['matrix'], evaluation['residuals'], selections
+            )
+            metadata_by_table[experiment['filename']] = {
+                'protocol': 'reference_70_30_per_region',
+                'normalization': 'Independent MinMaxScaler on each full node, as in the reference',
+                'reported_error_partition': '30% of each destination region',
+                'reported_metrics': METRIC_DEFINITIONS,
+                'selection_node': train,
+                'random_state': SPLIT_RANDOM_STATE,
+                'BN_selection': bn_selection_audit(
+                    source_evaluation['matrix'], selection_counts, '30% of each source region',
+                    source_evaluation['residuals'], dict(selections)['BN'],
+                ),
+                'E4_selection': e4_selection_audit(
+                    source_evaluation['matrix'], selection_counts, '30% of each source region',
+                    source_evaluation['residuals'], dict(selections)[r'$\text{E}_4$'],
+                ),
+                'selected_rows': {name: selection for name, selection in selections},
+                'evaluation_counts': [
+                    len(evaluation['residuals'][evaluation['matrix'].index[0], zone])
+                    for zone in evaluation['matrix'].columns
+                ],
+            }
         elif protocol == '60_20_20':
             if train != test:
                 raise ValueError('El protocolo 60/20/20 requiere una unica traza')
@@ -929,7 +1346,8 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
             validation = validation_experiments[train, random_state]
             selections = validation['selections']
             rows, model_names = evaluate_models(
-                validation['selection_matrix'], validation['validation_matrix'], selections
+                validation['selection_matrix'], validation['validation_matrix'],
+                validation['validation_residuals'], selections
             )
             audits[experiment['filename']] = {
                 'membership': validation['membership'],
@@ -937,12 +1355,12 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
             }
         else:
             raise ValueError(f'Protocolo desconocido: {protocol}')
-        latex_code = rmse_table_latex(
+        latex_code = nrmse_table_latex(
             rows, model_names, experiment['title'], experiment['label']
         )
         frame = pd.DataFrame(
             rows, index=pd.Index(model_names, name='Model'),
-            columns=['mean_RMSE'] + [f'cell_{cell}' for cell in range(16)],
+            columns=list(METRIC_COLUMNS) + [f'cell_{cell}' for cell in range(16)],
         )
         results.append((experiment, latex_code, frame))
 
@@ -951,6 +1369,34 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
         missing = set(derived['sources'].values()).difference(computed)
         if missing:
             raise ValueError(f'Faltan tablas fuente para la comparacion: {sorted(missing)}')
+        if derived['kind'] == 'submodel_selections':
+            source = derived['sources']['selections']
+            source_metadata = metadata_by_table[source]
+            nodes = derived['nodes']
+            selected_rows = {
+                node: source_metadata['sources'][node]['selected_rows'][derived['model']]
+                for node in nodes
+            }
+            frame = pd.DataFrame(
+                [selected_rows[node] for node in nodes],
+                index=pd.Index(nodes, name='Node'),
+                columns=[f'cell_{cell}' for cell in range(16)], dtype=int,
+            )
+            latex_code = submodel_selections_table_latex(
+                frame, derived['title'], derived['label']
+            )
+            metadata_by_table[derived['filename']] = {
+                'protocol': source_metadata['protocol'],
+                'random_state': source_metadata['random_state'],
+                'sources': derived['sources'],
+                'model': derived['model'],
+                'criterion': source_metadata['sources'][nodes[0]]['E4_selection']['criterion'],
+                'columns': 'Evaluation cells 0 to 15, grouped as N1, N2, N3, N4',
+                'values': 'Index of the selected source-node training cell',
+                'selected_rows': selected_rows,
+            }
+            results.append((derived, latex_code, frame))
+            continue
         if derived['kind'] == 'model_training_observations':
             region_counts = computed[derived['sources']['regions']]
             source_metadata = metadata_by_table[derived['sources']['selections']]['sources']
@@ -1021,14 +1467,14 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
         header = '% Generated by metrics_piecewise_sn_2026_(extension_of_cities2025).py\n'
         if experiment.get('kind') == 'pm_difference':
             header += (
-                '% Delta = mean_RMSE(model) - mean_RMSE(PM), on the same RMSE x 100 scale.\n'
-                '% Unweighted arithmetic mean across nodes; computed before rounding.\n'
+                '% Delta = metric(model) - metric(PM), for global_NRMSE and weighted_mean_NRMSE.\n'
+                '% Mean across nodes uses equal node weights; computed before rounding.\n'
                 '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
         elif experiment.get('kind') == 'pm_cell_difference':
             header += (
-                '% Delta_c = RMSE(model, cell_c) - RMSE(PM, cell_c).\n'
-                '% Same RMSE x 100 scale; mean of the 16 unrounded differences.\n'
+                '% Delta_c = NRMSE(model, cell_c) - NRMSE(PM, cell_c).\n'
+                '% Also report model-minus-PM differences in both NRMSE summaries.\n'
                 '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
         elif experiment.get('kind') == 'region_observations':
@@ -1052,8 +1498,23 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
                 '% E4 and BN retain the source-node selections from the cross-node experiment.\n'
                 '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
             )
+        elif experiment.get('kind') == 'submodel_selections':
+            header += (
+                '% Reference 70/30 per region: E4 selections minimize the unweighted mean of cell NRMSE values.\n'
+                '% Each entry identifies the training cell used to predict the column evaluation cell.\n'
+                '% Sources: ' + ', '.join(experiment['sources'].values()) + '\n'
+            )
         else:
             header += f"% Training: {experiment['train']}; evaluation: {experiment['test']}\n"
+        if experiment.get('kind') not in (
+            'region_observations', 'model_training_observations', 'submodel_selections'
+        ):
+            header += (
+                '% Global NRMSE is computed point by point from all normalized evaluation residuals.\n'
+                '% Weighted mean cell NRMSE uses evaluation counts, not training counts.\n'
+                '% NRMSE values are multiplied by 100; differences are in percentage points.\n'
+                '% E4 and BN select local regressions by minimizing the unweighted mean of cell NRMSE values.\n'
+            )
         header += '% Required packages: amsmath, booktabs, multirow, xcolor\n'
         if experiment['filename'] in audits:
             header += (
@@ -1077,6 +1538,27 @@ def generate_tables(experiments=None, output_dir=OUTPUT_DIR):
                 json.dumps(audit['metadata'], indent=2) + '\n', encoding='utf-8'
             )
         print(f'Tabla generada: {table_path}')
+
+    selection_metadata = dict(metadata_by_table)
+    selection_metadata.update({
+        filename: audit['metadata'] for filename, audit in audits.items()
+    })
+    comparison = bn_selection_comparison(selection_metadata)
+    if not comparison.empty:
+        comparison_path = output_dir / 'comparacion_BN_ponderado.csv'
+        comparison.to_csv(comparison_path, index=False)
+        print(f'Comparacion BN: {comparison_path}')
+    comparison = e4_selection_comparison(selection_metadata)
+    if not comparison.empty:
+        comparison_path = output_dir / 'comparacion_E4_ponderado.csv'
+        comparison.to_csv(comparison_path, index=False)
+        print(f'Comparacion E4: {comparison_path}')
+    for model in ('BN', 'E4'):
+        comparison = global_selection_comparison(selection_metadata, model)
+        if not comparison.empty:
+            comparison_path = output_dir / f'comparacion_{model}_global.csv'
+            comparison.to_csv(comparison_path, index=False)
+            print(f'Comparacion {model} global: {comparison_path}')
 
     preamble = (
         '\\documentclass{article}\n'

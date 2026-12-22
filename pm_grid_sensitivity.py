@@ -15,6 +15,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
 
+from nrmse_metrics import METRIC_COLUMNS, METRIC_DEFINITIONS, METRIC_LABELS, summarize_nrmse
+
 
 DATA_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = DATA_DIR / 'salida'
@@ -97,6 +99,7 @@ def evaluate_pm_grid(prepared, grid_size):
     test_cells = assign_cells(testing, grid_size)
     models = {}
     rows = []
+    cell_residuals = []
     for cell in range(grid_size ** 2):
         local_training = training.loc[training_cells == cell]
         local_test = testing.loc[test_cells == cell]
@@ -113,8 +116,10 @@ def evaluate_pm_grid(prepared, grid_size):
             status = 'insufficient_training'
         else:
             predictions = model.predict(local_test[['L', 'cycles']])
+            residuals = predictions - local_test['real'].to_numpy()
+            cell_residuals.append(residuals)
             error = float(np.sqrt(np.mean(
-                (predictions - local_test['real'].to_numpy()) ** 2
+                residuals ** 2
             )) * 100)
             status = 'ok'
         rows.append({
@@ -123,15 +128,16 @@ def evaluate_pm_grid(prepared, grid_size):
             'cycles_bin': cell % grid_size,
             'training_count': len(local_training),
             'test_count': len(local_test),
-            'rmse': error,
+            'nrmse': error,
             'status': status,
         })
     cells = pd.DataFrame(rows)
     valid = cells['status'].eq('ok')
     unsupported = cells['status'].eq('insufficient_training')
-    average = (
-        float(cells.loc[valid, 'rmse'].mean())
-        if valid.any() and not unsupported.any() else np.nan
+    metrics = (
+        summarize_nrmse(cell_residuals)
+        if valid.any() and not unsupported.any()
+        else dict.fromkeys(METRIC_COLUMNS, np.nan)
     )
     coverage = {
         'total_cells': grid_size ** 2,
@@ -140,16 +146,20 @@ def evaluate_pm_grid(prepared, grid_size):
         'evaluated_cells': int(valid.sum()),
         'unsupported_test_cells': int(unsupported.sum()),
         'unsupported_test_samples': int(cells.loc[unsupported, 'test_count'].sum()),
-        'available': bool(np.isfinite(average)),
+        'available': bool(all(np.isfinite(value) for value in metrics.values())),
     }
     return {
-        'average_rmse': average, 'cells': cells,
+        **metrics, 'cells': cells,
         'coverage': coverage, 'models': models,
     }
 
 
 def sensitivity_table_latex(summary, coverage):
-    nodes = [column for column in summary.columns if column != 'Mean']
+    nodes = [
+        column.removesuffix('_global_NRMSE') for column in summary.columns
+        if column.endswith('_global_NRMSE') and column != 'Mean_global_NRMSE'
+    ]
+    groups = nodes + ['Mean']
     coverage_lookup = {
         (row['node'], row['grid_size']): row
         for row in coverage.to_dict(orient='records')
@@ -161,37 +171,43 @@ def sensitivity_table_latex(summary, coverage):
         r'\color{blue}',
         r'\centering',
         r'\setlength{\tabcolsep}{6pt}',
-        r'\caption{Sensitivity of PM to grid size: average test RMSE with a fixed 70/30 training/test split. Mean is the unweighted average across CN, ESB, DAM, and SKN.}',
+        r'\caption{Sensitivity of PM to grid size: global test NRMSE and observation-weighted mean cell NRMSE with a fixed 70/30 training/test split. Mean averages each metric across nodes with equal node weights.}',
         r'\label{tab:sensibilidad_PM_grilla_70_30}',
-        r'\begin{tabular}{l' + 'r' * len(summary.columns) + '}',
+        r'\begin{tabular}{l' + 'r' * len(groups) + '}',
         r'\toprule',
-        'Grid & ' + ' & '.join(summary.columns) + r' \\',
-        r'\midrule',
+        'Grid & ' + ' & '.join(groups) + r' \\',
     ]
-    for size, row in summary.iterrows():
-        values = []
-        for node, error in row.items():
-            if not np.isfinite(error):
-                values.append('--')
-                continue
-            affected_nodes = nodes if node == 'Mean' else [node]
-            partial = any(
-                coverage_lookup[affected, size]['occupied_test_cells'] < size ** 2
-                for affected in affected_nodes
-            )
-            values.append(
-                '$' + f'{error:.3f}' + r'^{*}$' if partial else f'{error:.3f}'
-            )
-        lines.append('$' + rf'{size}\times{size}$ & ' + ' & '.join(values) + r' \\')
+    for metric in METRIC_COLUMNS:
+        lines.extend([
+            r'\midrule',
+            rf'\multicolumn{{{len(groups) + 1}}}{{l}}{{{METRIC_LABELS[metric]}}} \\',
+        ])
+        for size, row in summary.iterrows():
+            values = []
+            for node in groups:
+                error = row[f'{node}_{metric}']
+                if not np.isfinite(error):
+                    values.append('--')
+                    continue
+                affected_nodes = nodes if node == 'Mean' else [node]
+                partial = any(
+                    coverage_lookup[affected, size]['occupied_test_cells'] < size ** 2
+                    for affected in affected_nodes
+                )
+                values.append(
+                    '$' + f'{error:.3f}' + r'^{*}$' if partial else f'{error:.3f}'
+                )
+            lines.append('$' + rf'{size}\times{size}$ & ' + ' & '.join(values) + r' \\')
     lines.extend([
         r'\bottomrule',
         r'\end{tabular}',
         r'\par\smallskip',
         r'\begin{minipage}{0.95\linewidth}\footnotesize',
-        r'RMSE is normalized using the training energy range and multiplied by 100. Each node reports the unweighted mean of cell RMSE values.',
-        r'$^{*}$ Empty test cells are excluded from the mean.',
-        r'A dash indicates that at least one occupied test cell has fewer than two training samples; its node mean is unavailable.',
-        r'The cross-node mean is reported only when all four node means are available.',
+        r'Energy is normalized using the training energy range; both NRMSE summaries are multiplied by 100.',
+        r'Global NRMSE is calculated directly over all test observations. The weighted mean uses test observation counts in each cell.',
+        r'$^{*}$ Some cells have no test observations; all test observations still contribute to both metrics.',
+        r'A dash indicates that at least one occupied test cell has fewer than two training samples; both metrics are unavailable for that node.',
+        r'The cross-node mean is reported only when all node values are available.',
         r'\end{minipage}',
         r'\end{table}',
     ])
@@ -203,7 +219,9 @@ def run_sensitivity(nodes=NODES, grid_sizes=GRID_SIZES, output_dir=OUTPUT_DIR,
     nodes = tuple(nodes)
     grid_sizes = tuple(grid_sizes)
     summary = pd.DataFrame(
-        index=pd.Index(grid_sizes, name='grid_size'), columns=nodes, dtype=float
+        index=pd.Index(grid_sizes, name='grid_size'),
+        columns=[f'{node}_{metric}' for node in nodes for metric in METRIC_COLUMNS],
+        dtype=float,
     )
     cell_frames = []
     coverage_rows = []
@@ -218,9 +236,11 @@ def run_sensitivity(nodes=NODES, grid_sizes=GRID_SIZES, output_dir=OUTPUT_DIR,
         'regression_fit_partition': 'training',
         'evaluation_partition': 'test',
         'minimum_training_samples_per_cell': MIN_TRAINING_SAMPLES,
-        'metric': '100 * mean of RMSE over occupied test cells, normalized with training energy range',
-        'unsupported_test_cell_policy': 'Mark node mean unavailable; never drop test samples that lack a local model',
-        'empty_test_cell_policy': 'Exclude undefined cell RMSE; never replace it with zero',
+        'metrics': METRIC_DEFINITIONS,
+        'normalization': 'Training energy range; NRMSE values multiplied by 100',
+        'weighting_counts_partition': 'test',
+        'unsupported_test_cell_policy': 'Mark both node metrics unavailable; never drop test samples that lack a local model',
+        'empty_test_cell_policy': 'Cells without test samples have zero weight; leave their undefined cell NRMSE empty',
         'cross_node_mean': 'Unweighted mean, available only when all requested nodes are available',
         'grid': 'Equally spaced bins in training-normalized L and cycles; cell = grid_size * L_bin + cycles_bin',
         'out_of_training_range': 'Assign to outer cell without clipping features or energy',
@@ -245,14 +265,17 @@ def run_sensitivity(nodes=NODES, grid_sizes=GRID_SIZES, output_dir=OUTPUT_DIR,
         }
         for size in grid_sizes:
             evaluated = evaluate_pm_grid(prepared, size)
-            summary.loc[size, node] = evaluated['average_rmse']
+            for metric in METRIC_COLUMNS:
+                summary.loc[size, f'{node}_{metric}'] = evaluated[metric]
             cells = evaluated['cells'].copy()
             cells.insert(0, 'grid_size', size)
             cells.insert(0, 'node', node)
             cell_frames.append(cells)
             coverage_rows.append(dict(node=node, grid_size=size, **evaluated['coverage']))
         print(f'{node}: training={len(prepared["training"])}, test={len(prepared["test"])}')
-    summary['Mean'] = summary.loc[:, list(nodes)].mean(axis=1, skipna=False)
+    for metric in METRIC_COLUMNS:
+        columns = [f'{node}_{metric}' for node in nodes]
+        summary[f'Mean_{metric}'] = summary[columns].mean(axis=1, skipna=False)
     coverage = pd.DataFrame(coverage_rows)
     latex = sensitivity_table_latex(summary, coverage)
     output_dir = Path(output_dir)

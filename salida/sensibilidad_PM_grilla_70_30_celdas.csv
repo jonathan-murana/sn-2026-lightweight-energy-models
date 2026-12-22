@@ -1,4 +1,4 @@
-node,grid_size,cell,L_bin,cycles_bin,training_count,test_count,rmse,status
+node,grid_size,cell,L_bin,cycles_bin,training_count,test_count,nrmse,status
 CN,2,0,0,0,1381,605,3.750295147500489,ok
 CN,2,1,0,1,1137,481,7.415828955898747,ok
 CN,2,2,1,0,847,335,4.182187379304839,ok

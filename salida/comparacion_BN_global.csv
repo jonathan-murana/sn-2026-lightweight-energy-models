@@ -1,0 +1,33 @@
+protocol,source_node,random_state,selection_partition,baseline_criterion,criterion,weighted_training_cells,global_training_cells,baseline_global_NRMSE,global_NRMSE,evaluation_cells,weighted_training_cell,global_training_cell,changed
+reference_70_30_per_region,CN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",9.0828140616681,9.0828140616681,"0,1,2,3",1,1,False
+reference_70_30_per_region,CN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",9.0828140616681,9.0828140616681,"4,5,6,7",5,5,False
+reference_70_30_per_region,CN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",9.0828140616681,9.0828140616681,"8,9,10,11",8,8,False
+reference_70_30_per_region,CN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",9.0828140616681,9.0828140616681,"12,13,14,15",13,13,False
+reference_70_30_per_region,SKN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,4,8,12","1,4,8,12",8.534516795177703,8.534516795177703,"0,1,2,3",1,1,False
+reference_70_30_per_region,SKN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,4,8,12","1,4,8,12",8.534516795177703,8.534516795177703,"4,5,6,7",4,4,False
+reference_70_30_per_region,SKN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,4,8,12","1,4,8,12",8.534516795177703,8.534516795177703,"8,9,10,11",8,8,False
+reference_70_30_per_region,SKN,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,4,8,12","1,4,8,12",8.534516795177703,8.534516795177703,"12,13,14,15",12,12,False
+reference_70_30_per_region,ESB,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",6.664125206052077,6.664125206052077,"0,1,2,3",1,1,False
+reference_70_30_per_region,ESB,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",6.664125206052077,6.664125206052077,"4,5,6,7",5,5,False
+reference_70_30_per_region,ESB,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",6.664125206052077,6.664125206052077,"8,9,10,11",10,10,False
+reference_70_30_per_region,ESB,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",6.664125206052077,6.664125206052077,"12,13,14,15",15,15,False
+reference_70_30_per_region,DAM,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,6,9,14","2,6,9,14",7.271863499666983,7.042787268155816,"0,1,2,3",1,2,True
+reference_70_30_per_region,DAM,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,6,9,14","2,6,9,14",7.271863499666983,7.042787268155816,"4,5,6,7",6,6,False
+reference_70_30_per_region,DAM,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,6,9,14","2,6,9,14",7.271863499666983,7.042787268155816,"8,9,10,11",9,9,False
+reference_70_30_per_region,DAM,11,30% of each source region,weighted_mean_NRMSE,global_NRMSE,"1,6,9,14","2,6,9,14",7.271863499666983,7.042787268155816,"12,13,14,15",14,14,False
+60_20_20,CN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",8.67084375203374,8.67084375203374,"0,1,2,3",1,1,False
+60_20_20,CN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",8.67084375203374,8.67084375203374,"4,5,6,7",5,5,False
+60_20_20,CN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",8.67084375203374,8.67084375203374,"8,9,10,11",8,8,False
+60_20_20,CN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,13","1,5,8,13",8.67084375203374,8.67084375203374,"12,13,14,15",13,13,False
+60_20_20,ESB,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",7.05720420864613,7.05720420864613,"0,1,2,3",1,1,False
+60_20_20,ESB,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",7.05720420864613,7.05720420864613,"4,5,6,7",5,5,False
+60_20_20,ESB,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",7.05720420864613,7.05720420864613,"8,9,10,11",10,10,False
+60_20_20,ESB,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,10,15","1,5,10,15",7.05720420864613,7.05720420864613,"12,13,14,15",15,15,False
+60_20_20,DAM,11,test,weighted_mean_NRMSE,global_NRMSE,"2,5,9,13","2,5,9,14",7.095454211900027,7.070181949174648,"0,1,2,3",2,2,False
+60_20_20,DAM,11,test,weighted_mean_NRMSE,global_NRMSE,"2,5,9,13","2,5,9,14",7.095454211900027,7.070181949174648,"4,5,6,7",5,5,False
+60_20_20,DAM,11,test,weighted_mean_NRMSE,global_NRMSE,"2,5,9,13","2,5,9,14",7.095454211900027,7.070181949174648,"8,9,10,11",9,9,False
+60_20_20,DAM,11,test,weighted_mean_NRMSE,global_NRMSE,"2,5,9,13","2,5,9,14",7.095454211900027,7.070181949174648,"12,13,14,15",13,14,True
+60_20_20,SKN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,14","2,5,8,14",9.681462723297836,9.353992735194263,"0,1,2,3",1,2,True
+60_20_20,SKN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,14","2,5,8,14",9.681462723297836,9.353992735194263,"4,5,6,7",5,5,False
+60_20_20,SKN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,14","2,5,8,14",9.681462723297836,9.353992735194263,"8,9,10,11",8,8,False
+60_20_20,SKN,11,test,weighted_mean_NRMSE,global_NRMSE,"1,5,8,14","2,5,8,14",9.681462723297836,9.353992735194263,"12,13,14,15",14,14,False

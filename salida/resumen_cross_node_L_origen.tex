@@ -2,12 +2,16 @@
 % Cross-node reference: 70/30 split per region, seed 11.
 % Fit L only on the source node and apply it to all destinations without refitting.
 % Preserve independent normalization per node and source-node selections.
+% Global NRMSE is computed point by point from all normalized evaluation residuals.
+% Weighted mean cell NRMSE uses evaluation counts, not training counts.
+% NRMSE values are multiplied by 100; differences are in percentage points.
+% E4 and BN select local regressions by minimizing the unweighted mean of cell NRMSE values.
 % Required packages: amsmath, booktabs, multirow, xcolor
 \begin{table}[!h]
 \color{blue}
 \centering
 \setlength{\tabcolsep}{1.6pt}
-\caption{$\overline{\text{RMSE}}$ for all models across all studied nodes. Columns are grouped by training node, with each group reporting results over all evaluation nodes. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.}
+\caption{Global NRMSE and observation-weighted mean cell NRMSE for all models across all studied nodes, shown in separate panels. Columns are grouped by training node. The coefficients defining $L$ are fitted on the source node and reused on every evaluation node.}
 \label{tab:rmse_global_summary}
 \begin{tabular}{lrrrrcrrrrcrrrrcrrrr}
 \toprule
@@ -15,16 +19,29 @@
 \cmidrule(lr){2-5}\cmidrule(lr){7-10}\cmidrule(lr){12-15}\cmidrule(lr){17-20}
 Model & CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN && CN & ESB & DAM & SKN \\
 \midrule
-PM & 4.7 & 10.8 & 8.1 & 9.7 && 13.0 & 4.2 & 14.4 & 17.1 && 8.5 & 10.5 & 6.4 & 11.7 && 8.5 & 13.5 & 9.8 & 6.4 \\
-$\text{E}_4$ & 5.6 & 11.4 & 8.2 & 9.5 && 13.1 & 4.9 & 14.2 & 17.4 && 8.6 & 11.3 & 6.7 & 11.5 && 8.5 & 14.4 & 9.7 & 6.7 \\
-BN & 7.1 & 14.3 & 8.8 & 10.3 && 12.9 & 7.0 & 13.4 & 17.1 && 9.2 & 12.0 & 7.0 & 12.2 && 8.6 & 14.3 & 8.9 & 7.0 \\
-$\text{NCL}_1$ & 9.4 & 16.7 & 10.6 & 12.5 && 14.1 & 10.3 & 12.3 & 15.6 && 9.4 & 13.0 & 7.7 & 13.6 && 8.9 & 14.7 & 8.7 & 7.2 \\
-$\text{NCL}_2$ & 7.5 & 14.9 & 8.9 & 10.1 && 13.3 & 7.3 & 14.1 & 17.8 && 10.0 & 13.1 & 7.4 & 12.2 && 9.0 & 15.9 & 10.1 & 7.4 \\
-$\text{NCL}_3$ & 9.5 & 16.0 & 13.1 & 12.8 && 15.9 & 9.1 & 18.4 & 21.2 && 9.3 & 12.6 & 7.1 & 11.6 && 8.3 & 13.5 & 11.1 & 8.2 \\
-$\text{NCL}_4$ & 19.3 & 25.3 & 22.5 & 22.0 && 25.9 & 17.7 & 22.9 & 26.3 && 17.6 & 18.2 & 14.2 & 19.7 && 14.0 & 12.9 & 12.8 & 11.9 \\
-$\text{NCL}_1^*$ & 6.8 & 12.8 & 9.3 & 11.2 && 12.3 & 5.7 & 13.4 & 15.9 && 8.3 & 11.4 & 6.9 & 12.6 && 8.6 & 13.5 & 9.3 & 6.6 \\
-$\text{NCL}_2^*$ & 5.8 & 12.0 & 8.4 & 9.9 && 13.5 & 5.2 & 15.2 & 17.7 && 8.5 & 11.1 & 6.6 & 11.7 && 8.4 & 14.2 & 10.2 & 6.9 \\
-$\text{NCL}_3^*$ & 9.2 & 15.8 & 12.8 & 12.8 && 16.8 & 8.6 & 19.2 & 21.5 && 8.5 & 11.4 & 6.8 & 11.3 && 8.6 & 13.7 & 11.6 & 8.1 \\
+\multicolumn{20}{l}{$\mathrm{NRMSE}_{\mathrm{global}}$} \\
+PM & 5.3 & 12.1 & 8.4 & 10.5 && 14.9 & 4.6 & 14.7 & 17.5 && 8.3 & 11.3 & 6.1 & 12.2 && 8.6 & 13.5 & 11.2 & 7.2 \\
+$\text{E}_4$ & 6.4 & 12.4 & 8.8 & 10.2 && 15.1 & 5.6 & 14.0 & 17.2 && 8.8 & 11.7 & 6.6 & 11.9 && 8.3 & 14.0 & 11.0 & 7.7 \\
+BN & 9.1 & 13.4 & 8.9 & 12.0 && 15.3 & 6.7 & 12.9 & 18.0 && 10.2 & 12.2 & 7.1 & 13.4 && 8.6 & 13.6 & 9.7 & 8.5 \\
+$\text{NCL}_1$ & 12.1 & 14.7 & 11.0 & 14.2 && 14.8 & 9.3 & 11.9 & 17.3 && 11.9 & 12.9 & 8.2 & 14.9 && 9.3 & 13.9 & 9.4 & 9.4 \\
+$\text{NCL}_2$ & 9.4 & 13.9 & 9.1 & 11.8 && 16.1 & 6.8 & 13.7 & 18.7 && 11.4 & 12.7 & 7.4 & 13.8 && 9.1 & 14.4 & 10.4 & 8.7 \\
+$\text{NCL}_3$ & 12.6 & 20.0 & 15.6 & 15.9 && 17.7 & 11.5 & 19.3 & 21.5 && 10.3 & 13.0 & 7.1 & 13.0 && 8.4 & 14.6 & 12.0 & 9.1 \\
+$\text{NCL}_4$ & 33.6 & 39.8 & 35.6 & 36.1 && 25.8 & 22.5 & 26.4 & 27.7 && 30.9 & 35.0 & 29.1 & 33.1 && 17.4 & 17.3 & 17.9 & 17.7 \\
+$\text{NCL}_1^*$ & 7.2 & 13.4 & 9.6 & 11.9 && 12.9 & 7.2 & 13.6 & 16.5 && 8.3 & 11.7 & 6.7 & 13.0 && 8.4 & 13.4 & 10.5 & 7.5 \\
+$\text{NCL}_2^*$ & 6.1 & 13.0 & 8.6 & 10.6 && 16.0 & 5.7 & 14.9 & 17.9 && 8.2 & 11.6 & 6.3 & 12.4 && 8.5 & 14.0 & 11.1 & 7.5 \\
+$\text{NCL}_3^*$ & 12.5 & 20.0 & 15.4 & 16.1 && 18.3 & 11.4 & 20.2 & 21.7 && 8.2 & 12.3 & 6.5 & 12.1 && 8.9 & 14.6 & 12.7 & 8.8 \\
+\midrule
+\multicolumn{20}{l}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} \\
+PM & 4.8 & 10.5 & 7.9 & 9.9 && 12.3 & 4.2 & 13.1 & 14.9 && 7.5 & 9.6 & 5.9 & 11.5 && 8.2 & 11.9 & 10.4 & 6.7 \\
+$\text{E}_4$ & 5.8 & 11.0 & 8.0 & 9.6 && 12.5 & 5.0 & 12.4 & 15.2 && 7.9 & 10.1 & 6.2 & 11.3 && 7.7 & 12.1 & 10.2 & 7.2 \\
+BN & 7.3 & 11.9 & 8.2 & 10.8 && 12.6 & 5.5 & 11.6 & 15.6 && 8.9 & 10.8 & 6.7 & 12.4 && 8.1 & 12.0 & 9.2 & 7.5 \\
+$\text{NCL}_1$ & 9.0 & 12.8 & 9.5 & 12.5 && 12.8 & 7.0 & 10.7 & 15.0 && 9.6 & 11.0 & 7.2 & 13.1 && 8.6 & 12.3 & 8.9 & 7.9 \\
+$\text{NCL}_2$ & 7.6 & 12.2 & 8.4 & 10.6 && 13.1 & 5.8 & 12.1 & 16.1 && 9.3 & 10.6 & 6.7 & 12.2 && 8.4 & 12.6 & 9.8 & 7.7 \\
+$\text{NCL}_3$ & 10.7 & 18.1 & 14.1 & 14.5 && 15.3 & 9.1 & 17.4 & 20.0 && 8.9 & 11.2 & 6.8 & 11.9 && 8.2 & 12.8 & 11.4 & 8.7 \\
+$\text{NCL}_4$ & 25.4 & 34.7 & 28.3 & 28.8 && 22.8 & 17.6 & 24.3 & 25.3 && 23.2 & 27.8 & 20.2 & 26.5 && 15.4 & 15.1 & 15.4 & 14.8 \\
+$\text{NCL}_1^*$ & 6.3 & 12.0 & 8.5 & 11.2 && 11.3 & 6.0 & 12.0 & 14.4 && 7.6 & 10.3 & 6.4 & 12.1 && 8.0 & 11.9 & 9.6 & 7.0 \\
+$\text{NCL}_2^*$ & 5.7 & 11.6 & 8.0 & 10.1 && 13.0 & 5.2 & 13.3 & 15.5 && 7.5 & 10.0 & 6.0 & 11.6 && 8.0 & 12.3 & 10.4 & 7.1 \\
+$\text{NCL}_3^*$ & 10.5 & 18.2 & 13.7 & 14.6 && 16.1 & 9.0 & 18.4 & 20.1 && 7.7 & 10.7 & 6.4 & 11.5 && 8.6 & 12.9 & 12.0 & 8.6 \\
 \bottomrule
 \end{tabular}
 \end{table}

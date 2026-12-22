@@ -9,27 +9,38 @@
 \color{blue}
 \centering
 \setlength{\tabcolsep}{6pt}
-\caption{Sensitivity of PM to grid size: average test RMSE with a fixed 70/30 training/test split. Mean is the unweighted average across CN, ESB, DAM, and SKN.}
+\caption{Sensitivity of PM to grid size: global test NRMSE and observation-weighted mean cell NRMSE with a fixed 70/30 training/test split. Mean averages each metric across nodes with equal node weights.}
 \label{tab:sensibilidad_PM_grilla_70_30}
 \begin{tabular}{lrrrrr}
 \toprule
 Grid & CN & ESB & DAM & SKN & Mean \\
 \midrule
-$2\times2$ & 5.566 & 6.224 & 6.460 & 7.729 & 6.495 \\
-$3\times3$ & 4.992 & 4.891 & 6.332 & 7.535 & 5.937 \\
-$4\times4$ & 4.546 & 4.514 & 6.575 & 7.008 & 5.661 \\
-$5\times5$ & 4.133 & 4.347 & 6.294 & 7.079 & 5.463 \\
-$6\times6$ & 3.806 & 4.159 & $5.961^{*}$ & 8.098 & $5.506^{*}$ \\
-$7\times7$ & $3.484^{*}$ & -- & -- & 6.702 & -- \\
-$8\times8$ & $3.401^{*}$ & -- & -- & -- & -- \\
+\multicolumn{6}{l}{$\mathrm{NRMSE}_{\mathrm{global}}$} \\
+$2\times2$ & 5.722 & 6.249 & 6.611 & 8.459 & 6.760 \\
+$3\times3$ & 5.350 & 4.978 & 6.321 & 8.177 & 6.207 \\
+$4\times4$ & 5.047 & 4.947 & 6.307 & 7.892 & 6.048 \\
+$5\times5$ & 5.114 & 4.491 & 6.259 & 7.762 & 5.906 \\
+$6\times6$ & 4.858 & 4.332 & $6.325^{*}$ & 8.199 & $5.928^{*}$ \\
+$7\times7$ & $4.525^{*}$ & -- & -- & 7.736 & -- \\
+$8\times8$ & $4.469^{*}$ & -- & -- & -- & -- \\
+\midrule
+\multicolumn{6}{l}{$\overline{\mathrm{NRMSE}}_{\mathrm{w}}$} \\
+$2\times2$ & 5.477 & 6.082 & 6.462 & 8.010 & 6.508 \\
+$3\times3$ & 4.923 & 4.528 & 6.111 & 7.657 & 5.805 \\
+$4\times4$ & 4.668 & 4.484 & 5.894 & 7.308 & 5.588 \\
+$5\times5$ & 4.583 & 4.055 & 5.752 & 7.174 & 5.391 \\
+$6\times6$ & 4.265 & 3.858 & $5.806^{*}$ & 7.232 & $5.290^{*}$ \\
+$7\times7$ & $4.055^{*}$ & -- & -- & 7.077 & -- \\
+$8\times8$ & $4.023^{*}$ & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-RMSE is normalized using the training energy range and multiplied by 100. Each node reports the unweighted mean of cell RMSE values.
-$^{*}$ Empty test cells are excluded from the mean.
-A dash indicates that at least one occupied test cell has fewer than two training samples; its node mean is unavailable.
-The cross-node mean is reported only when all four node means are available.
+Energy is normalized using the training energy range; both NRMSE summaries are multiplied by 100.
+Global NRMSE is calculated directly over all test observations. The weighted mean uses test observation counts in each cell.
+$^{*}$ Some cells have no test observations; all test observations still contribute to both metrics.
+A dash indicates that at least one occupied test cell has fewer than two training samples; both metrics are unavailable for that node.
+The cross-node mean is reported only when all node values are available.
 \end{minipage}
 \end{table}
 
